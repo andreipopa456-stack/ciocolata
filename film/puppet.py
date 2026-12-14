@@ -332,23 +332,16 @@ class Puppet:
         if abs(t) >= 0.8:
             return self.profile_head(cy, Rx, Ry, 1 if t > 0 else -1), Rx, Ry, cy
         sn = math.sin(t * 90 * D2R)
-        chin_y = cy + 53 + (7 if self.adult else 0)
-        jaw_y = cy + (34 if not self.adult else 40)
-        cx = sn * 3
-        jl = (-0.74 - 0.10 * max(sn, 0) + 0.22 * max(-sn, 0)) * Rx
-        jr = (0.74 + 0.10 * max(-sn, 0) - 0.22 * max(sn, 0)) * Rx
-        jl = max(jl, -0.92 * Rx)
-        jr = min(jr, 0.92 * Rx)
-        chin_x = sn * Rx * 0.36
-        pts = [(cx, cy - Ry - 2)]
-        for a in (30, 60, 85):
-            pts.append((cx + Rx * math.sin(a * D2R), cy - 6 - Ry * math.cos(a * D2R) * 0.98))
-        pts += [(Rx * 0.99, cy + 8), (Rx * 0.93 - 0.08 * Rx * max(sn, 0), cy + 22), (jr, jaw_y),
-                (chin_x + Rx * 0.3, chin_y - 6), (chin_x, chin_y), (chin_x - Rx * 0.3, chin_y - 6), (jl, jaw_y),
-                (-Rx * 0.93 + 0.08 * Rx * max(-sn, 0), cy + 22), (-Rx * 0.99, cy + 8)]
-        for a in (85, 60, 30):
-            pts.append((cx - Rx * math.sin(a * D2R), cy - 6 - Ry * math.cos(a * D2R) * 0.98))
-        head = catmull(pts, tension=0.5)
+        # friendly, round face: cranium + soft cheek/jaw mass (no pointed chin)
+        jaw_h = 0.62 if not self.adult else 0.74
+        jaw_w = 0.9 if not self.adult else 0.8
+        cranium = ellipse(sn * 2, cy - 6, Rx, Ry)
+        jaw = ellipse(sn * Rx * 0.14, cy + 18, Rx * jaw_w, Ry * jaw_h)
+        head = union(cranium, jaw)
+        if abs(sn) > 0.05:   # cheek of the side turned to the camera
+            d = 1 if sn > 0 else -1
+            cheek = ellipse(d * Rx * (0.5 + 0.12 * abs(sn)), cy + 16, Rx * 0.46, Ry * 0.5)
+            head = union(head, cheek)
         # nose in near-profile
         if abs(t) > 0.6:
             sx = 1 if t > 0 else -1
@@ -362,7 +355,7 @@ class Puppet:
         nose = 1.06 if not self.adult else 1.12
         chin = 1.0 if not self.adult else 1.12
         pts = [(-0.1, -1.04), (0.55, -0.88), (0.86, -0.38), (0.93, 0.0), (0.9, 0.14), (nose, 0.38), (0.95, 0.47),
-               (0.97, 0.62), (0.92, 0.73), (0.92, 0.86 * chin), (0.7, 1.0 * chin), (0.25, 0.93 * chin),
+               (0.97, 0.62), (0.94, 0.74), (0.88, 0.86 * chin), (0.66, 0.98 * chin), (0.3, 0.96 * chin),
                (-0.12, 0.62), (-0.55, 0.5), (-0.95, 0.08), (-0.86, -0.62)]
         return catmull([(d * x * R, cy + y * Ry) for x, y in pts], tension=0.5)
 
@@ -501,8 +494,8 @@ class Puppet:
         canvas.save()
         canvas.clipPath(eye, doAntiAlias=True)
         # looking up must not push the iris under the lid (reads as a scowl)
-        ix, iy = x + lx * rx * 0.4, y + ly * ry * (0.28 if ly > 0 else 0.12)
-        ir = ry * 0.72
+        ix, iy = x + lx * rx * 0.32, y + ry * 0.06 + ly * ry * (0.22 if ly > 0 else 0.1)
+        ir = ry * 0.84
         canvas.drawCircle(ix, iy, ir, fill(self.eye_iris))
         canvas.drawCircle(ix, iy, ir, grad_paint(rad_grad((ix, iy + ir * 0.4), ir,
                                                         [C(lighter(self.eye_iris, 0.4), 200), C(self.eye_iris, 0)])))
@@ -518,13 +511,11 @@ class Puppet:
         ly = y - ry * 0.55 + (top - (y - ry)) * 0.6
         lid.moveTo(x - rx - 0.5, ly)
         lid.quadTo(x, top - 3.5, x + rx + 0.5, ly)
-        canvas.drawPath(lid, stroke(self.line, 3.2))
-        canvas.drawArc(skia.Rect(x - rx * 0.8, y + ry * 0.3, x + rx * 0.8, y + ry * 1.05), 30, 120, False,
-                       stroke(darker(self.skin_sh, 0.1), 1.4, 120))
+        canvas.drawPath(lid, stroke(self.line, 2.8))
 
     def draw_brow(self, canvas, x, y, c, side, P):
         w = 12.5 * (0.5 + 0.5 * c)
-        tilt = P.brow_tilt * 5 + 3 * max(0.0, P.brows)   # raised brows lift the inner ends (surprise)
+        tilt = 2.5 + P.brow_tilt * 5 + 3 * max(0.0, P.brows)   # raised brows lift the inner ends (surprise)
         if P.expr == "bitter":
             tilt = 4
         if P.expr == "think":

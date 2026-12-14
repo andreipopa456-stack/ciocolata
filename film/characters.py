@@ -28,6 +28,16 @@ def flag_ro(canvas, x, y, w, h, line=True):
         canvas.drawRect(skia.Rect(x, y, x + w, y + h), stroke(LINE, 1.6))
 
 
+
+def face_window(t, Rx, Ry, cy, top, half_angle=68):
+    """Region of the visible face (between the ears) for a head turned by t: hair is cut away here."""
+    td = t * 90
+    xl = Rx * math.sin(max(-90, -half_angle + td) * D2R)
+    xr = Rx * math.sin(min(90, half_angle + td) * D2R)
+    cx, w = (xl + xr) / 2, (xr - xl) / 2
+    return union(ellipse(cx, cy + 14, w, Ry * 0.95), rrect(cx - w, top, 2 * w, cy + 14 - top, 10))
+
+
 class Child(Puppet):
     hair_shine = None
 
@@ -74,9 +84,10 @@ class Andrei(Child):
     name = "Andrei"
 
     def hair_cut_points(self, t, Rx, cy, back):
-        return [(-100, cy + 6), (-82, cy - 10), (-68, cy - 8), (-55, cy - 34), (-38, cy - 27), (-22, cy - 40),
-                (-6, cy - 30), (10, cy - 42), (26, cy - 32), (42, cy - 41), (58, cy - 28), (74, cy - 32),
-                (86, cy - 10), (100, cy + 6)]
+        # soft, rounded hairline swept to one side (no zigzag points between the brows)
+        return [(-100, cy + 6), (-86, cy - 8), (-72, cy - 24), (-56, cy - 36), (-38, cy - 42), (-20, cy - 44),
+                (0, cy - 43), (18, cy - 41), (36, cy - 40), (52, cy - 36), (66, cy - 30), (78, cy - 20),
+                (88, cy - 8), (100, cy + 6)]
     skin = "#f6cfb0"
     eye_iris = "#8a5a2b"       # warm hazel-brown
     hair = "#6e3d1f"           # chestnut brown
@@ -260,11 +271,6 @@ class Andrei(Child):
         hp = union(hp, tuft)
         cel(canvas, hp, self.hair, lw=3, sdist=12, rimcol="#ffd9a0")
         # strands + shine
-        if not back:
-            for az, ln in ((-40, 14), (-10, 16), (20, 14), (45, 12)):
-                x, c = az_x(az, t, Rx)
-                if c > 0.1:
-                    canvas.drawLine(x, cy - 22, x + 3, cy - 22 - ln, stroke(darker(self.hair, 0.3), 2))
         sx, _ = az_x(-20, t, Rx * 0.7)
         canvas.drawArc(skia.Rect(sx - 22, cy - Ry + 4, sx + 18, cy - Ry + 30), 200, 70, False,
                        stroke("#b77a4a", 4, 150))
@@ -627,12 +633,22 @@ class Pedro(Puppet):
     def draw_hair(self, canvas, S, P, t, Rx, Ry, cy, back):
         # grey hair at the sides under the hat + toquilla straw hat
         R = Rx + 3
-        band = inter(ellipse(0, cy - 6, R, Ry * 0.98), rrect(-R - 2, cy - 30, 2 * R + 4, 40, 6))
-        if not back:
-            fx, _ = az_x(0, t, Rx * 0.9)
-            band = diff(band, ellipse(fx, cy + 6, Rx * 0.78, Ry * 0.9))
-            band = diff(band, rrect(-R - 4, cy + 2, 2 * R + 8, 30, 0))
-        cel(canvas, band, self.hair, lw=2.4, rim=False, sdist=5)
+        # short grey hair: soft tufts above the ears + at the nape, under the hat
+        tufts = []
+        for az in (-84, 84):
+            x, cc = az_x(az, t, R)
+            if cc > -0.35 or back:
+                sgn = 1 if x > 0 else -1
+                tufts.append(ellipse(x - sgn * 5, cy - 12, 10, 15))
+        if back or abs(t) > 0.3:
+            s = 1 if t > 0 else -1
+            nx_, _ = az_x(-180 if not back else 0, t, R)
+            tufts.append(ellipse(nx_ * 0.9 if not back else 0, cy - 10, 26 if back else 16, 16))
+        if tufts:
+            band = inter(union(*tufts), ellipse(0, cy - 6, R, Ry * 0.98))
+            if not back:
+                band = diff(band, face_window(t, Rx, Ry, cy, cy - 30, half_angle=76))
+            cel(canvas, band, self.hair, lw=2.4, rim=False, sdist=5)
         # hat
         brim_y = cy - 26
         crown = catmull([(-R * 0.82, brim_y), (-R * 0.86, brim_y - 46), (-R * 0.3, brim_y - 60), (0, brim_y - 52),
@@ -736,10 +752,8 @@ class Marie(Puppet):
         if back:
             cel(canvas, bob, self.hair, lw=3, sdist=12, rimcol="#ffb37a")
         else:
+            bob = diff(bob, face_window(t, Rx, Ry, cy, cy - 16, half_angle=74))
             fx, _ = az_x(0, t, Rx)
-            face = union(ellipse(fx * 0.85, cy + 14, Rx * 0.8, Ry * 0.95),
-                         rrect(fx * 0.85 - Rx * 0.8, cy - 16, Rx * 1.6, 60, 10))
-            bob = diff(bob, face)
             cel(canvas, bob, self.hair, lw=3, sdist=12, rimcol="#ffb37a")
             # side-swept fringe
             fr = catmull([(fx - Rx * 0.85, cy - 18), (fx - Rx * 0.5, cy - 38), (fx + Rx * 0.2, cy - 40),
