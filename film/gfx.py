@@ -222,8 +222,14 @@ def paper_texture(w=W, h=H, seed=3, strength=0.045):
     return skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType)
 
 
-def apply_grain(canvas, w=W, h=H, a=0.45):
-    img = paper_texture(w, h)
+_GRAIN = {}
+
+
+def apply_grain(canvas, w=W, h=H, a=0.45, seed=3):
+    key = (w, h, seed)
+    if key not in _GRAIN:
+        _GRAIN[key] = paper_texture(w, h, seed=seed)
+    img = _GRAIN[key]
     p = skia.Paint(BlendMode=skia.BlendMode.kOverlay)
     p.setAlphaf(a)
     canvas.drawImageRect(img, skia.Rect(0, 0, w, h), skia.SamplingOptions(), p)
@@ -232,7 +238,12 @@ def apply_grain(canvas, w=W, h=H, a=0.45):
 def noise_paint(freq, octaves, seed, alpha, color="#000000", blend=skia.BlendMode.kMultiply):
     """Fractal noise used for painterly texture inside shapes."""
     sh = skia.PerlinNoiseShader.MakeFractalNoise(freq, freq, octaves, seed)
-    p = skia.Paint(Shader=sh, BlendMode=blend)
+    # monochrome noise (luminance only) so textures never show coloured blotches
+    gray = skia.ColorFilters.Matrix([0.33, 0.33, 0.33, 0, 0,
+                                     0.33, 0.33, 0.33, 0, 0,
+                                     0.33, 0.33, 0.33, 0, 0,
+                                     0, 0, 0, 1, 0])
+    p = skia.Paint(Shader=sh, BlendMode=blend, ColorFilter=gray)
     p.setAlphaf(alpha)
     return p
 

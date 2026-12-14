@@ -14,3 +14,5 @@ output/preview*/
 __pycache__/
 *.pyc
 .cache/
+output/stills/
+output/audio_test/
