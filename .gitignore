@@ -1,0 +1,16 @@
+# large renders / audio stay out of git
+output/*.mp4
+output/*.wav
+output/**/*.mp4
+output/**/*.wav
+output/frames/
+output/cache/
+output/render*/
+output/preview*/
+*.mov
+*.webm
+# local build helpers / caches
+.libs/
+__pycache__/
+*.pyc
+.cache/

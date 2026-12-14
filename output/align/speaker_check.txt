@@ -1,0 +1,10 @@
+Unsupervised clusters (k=5) vs script speakers:
+  cluster 0: {'Kofi': 8}
+  cluster 1: {'Andrei': 51}
+  cluster 2: {'Andrei': 6, 'Marie': 20}
+  cluster 3: {'Pedro': 13, 'Andrei': 1}
+  cluster 4: {'Sofia': 12}
+  purity: 104/111 lines = 93.7%
+Leave-one-out classification: 110/111 lines match the script speaker
+  line 69 (scene 11): script=Andrei acoustic=Marie  «Pot să intru?…»
+Median pitch per speaker (Hz): Andrei 267, Kofi 248, Marie 239, Pedro 171, Sofia 298

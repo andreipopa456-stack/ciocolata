@@ -1,0 +1,66 @@
+{
+ "fps": 24,
+ "audio_duration": 1081.739625,
+ "holds": [
+  {
+   "kind": "intro",
+   "at": 0.0,
+   "dur": 6.0
+  },
+  {
+   "kind": "map_ghana",
+   "at": 143.508,
+   "dur": 4.0
+  },
+  {
+   "kind": "map_ecuador",
+   "at": 318.18,
+   "dur": 4.0
+  },
+  {
+   "kind": "part2",
+   "at": 452.49,
+   "dur": 3.0
+  },
+  {
+   "kind": "map_belgium",
+   "at": 700.1,
+   "dur": 6.0
+  },
+  {
+   "kind": "map_home",
+   "at": 965.195,
+   "dur": 5.0
+  },
+  {
+   "kind": "q1",
+   "at": 1023.8,
+   "dur": 7.0
+  },
+  {
+   "kind": "q2",
+   "at": 1028.74,
+   "dur": 7.0
+  },
+  {
+   "kind": "q3",
+   "at": 1034.535,
+   "dur": 7.0
+  },
+  {
+   "kind": "q4",
+   "at": 1038.53,
+   "dur": 7.0
+  },
+  {
+   "kind": "q5",
+   "at": 1042.095,
+   "dur": 7.0
+  },
+  {
+   "kind": "outro",
+   "at": 1081.74,
+   "dur": 8.0
+  }
+ ]
+}

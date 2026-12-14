@@ -1,0 +1,1269 @@
+{
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "Totul începe cu o tabletă de ciocolată",
+   "guide": "1:00",
+   "start": 0.0,
+   "end": 52.26
+  },
+  {
+   "scene": 2,
+   "title": "Unde crește arborele de cacao?",
+   "guide": "1:30",
+   "start": 52.26,
+   "end": 143.48
+  },
+  {
+   "scene": 3,
+   "title": "Prima destinație: Ghana, Africa",
+   "guide": "2:30",
+   "start": 143.48,
+   "end": 318.18
+  },
+  {
+   "scene": 4,
+   "title": "A doua destinație: Ecuador, America de Sud",
+   "guide": "2:00",
+   "start": 318.18,
+   "end": 452.84000000000003
+  },
+  {
+   "scene": 5,
+   "title": "Arborele de cacao",
+   "guide": "1:00",
+   "start": 452.84000000000003,
+   "end": 515.5
+  },
+  {
+   "scene": 6,
+   "title": "Fructul de cacao",
+   "guide": "0:45",
+   "start": 515.5,
+   "end": 553.92
+  },
+  {
+   "scene": 7,
+   "title": "Recoltarea",
+   "guide": "1:00",
+   "start": 553.92,
+   "end": 606.92
+  },
+  {
+   "scene": 8,
+   "title": "Fermentarea",
+   "guide": "0:45",
+   "start": 606.92,
+   "end": 639.8
+  },
+  {
+   "scene": 9,
+   "title": "Uscarea",
+   "guide": "0:45",
+   "start": 639.8,
+   "end": 669.96
+  },
+  {
+   "scene": 10,
+   "title": "Transportul",
+   "guide": "0:45",
+   "start": 669.96,
+   "end": 700.1
+  },
+  {
+   "scene": 11,
+   "title": "Intrarea în fabrică",
+   "guide": "0:45",
+   "start": 700.1,
+   "end": 741.3
+  },
+  {
+   "scene": 12,
+   "title": "Pregătirea boabelor",
+   "guide": "0:45",
+   "start": 741.3,
+   "end": 771.26
+  },
+  {
+   "scene": 13,
+   "title": "Măcinarea",
+   "guide": "0:45",
+   "start": 771.26,
+   "end": 810.58
+  },
+  {
+   "scene": 14,
+   "title": "Ingredientele",
+   "guide": "0:45",
+   "start": 810.58,
+   "end": 838.2
+  },
+  {
+   "scene": 15,
+   "title": "Tipuri de ciocolată",
+   "guide": "0:45",
+   "start": 838.2,
+   "end": 870.78
+  },
+  {
+   "scene": 16,
+   "title": "Prepararea",
+   "guide": "1:00",
+   "start": 870.78,
+   "end": 918.9200000000001
+  },
+  {
+   "scene": 17,
+   "title": "Obținerea tabletelor",
+   "guide": "0:45",
+   "start": 918.9200000000001,
+   "end": 947.4399999999999
+  },
+  {
+   "scene": 18,
+   "title": "Ambalarea",
+   "guide": "0:30",
+   "start": 947.4399999999999,
+   "end": 965.12
+  },
+  {
+   "scene": 19,
+   "title": "Jurnalul, întrebările și mesajul final",
+   "guide": "2:00",
+   "start": 965.12,
+   "end": 1081.739625
+  }
+ ],
+ "lines": [
+  {
+   "id": 0,
+   "scene": 1,
+   "speaker": "Andrei",
+   "text": "Bună! Eu sunt Andrei și sunt în clasa a doua. Afară ninge de dimineață, iar eu am primit ceva delicios… o tabletă de ciocolată! Mmm, ce miros!",
+   "start": 0.0,
+   "end": 11.16,
+   "n_words": 27,
+   "n_exact": 27
+  },
+  {
+   "id": 1,
+   "scene": 1,
+   "speaker": "Andrei",
+   "text": "Stați puțin… Pe ambalaj scrie ceva. „Ingrediente: zahăr, masă de cacao, unt de cacao, lapte praf.” Cacao? Ce este, de fapt, cacaoa? E o plantă? Un fruct? De unde vine? Crește și în grădina bunicii, lângă roșii și castraveți? Și cine face ciocolata? Cum ajunge ea în tabletă?",
+   "start": 11.8,
+   "end": 34.24,
+   "n_words": 48,
+   "n_exact": 47
+  },
+  {
+   "id": 2,
+   "scene": 1,
+   "speaker": "Andrei",
+   "text": "Am atâtea întrebări, că nu mai am răbdare! Știți ce? Îmi iau rucsacul, harta lumii, globul și jurnalul meu de călătorie. Plecăm într-o călătorie imaginară în jurul lumii, ca să aflăm secretul ciocolatei. Veniți cu mine? Atunci țineți-vă bine… Am pornit!",
+   "start": 34.58,
+   "end": 51.7,
+   "n_words": 43,
+   "n_exact": 43
+  },
+  {
+   "id": 3,
+   "scene": 2,
+   "speaker": "Andrei",
+   "text": "Uitați-vă pe glob. Aici suntem noi: România, în Europa. Acum învârt globul… Vedeți linia care îl înconjoară pe la mijloc, ca o curea? Se numește Ecuator. Este o linie imaginară: n-o poți vedea în realitate și nici n-o poți atinge. Dar oamenii au desenat-o pe hărți, ca să ne ajute să ne orientăm.",
+   "start": 52.26,
+   "end": 74.1,
+   "n_words": 57,
+   "n_exact": 57
+  },
+  {
+   "id": 4,
+   "scene": 2,
+   "speaker": "Andrei",
+   "text": "Ecuatorul împarte Pământul în două jumătăți: emisfera nordică, sus, unde suntem noi, și emisfera sudică, jos. Dacă ai merge de-a lungul Ecuatorului, ai face aproape patruzeci de mii de kilometri!",
+   "start": 74.86,
+   "end": 88.56,
+   "n_words": 31,
+   "n_exact": 28
+  },
+  {
+   "id": 5,
+   "scene": 2,
+   "speaker": "Andrei",
+   "text": "De o parte și de alta a Ecuatorului se află zona tropicală. Aici soarele e puternic, e cald tot anul și plouă foarte mult. În zona tropicală sunt țări din Africa, din America de Sud și din Asia.",
+   "start": 89.04,
+   "end": 102.9,
+   "n_words": 38,
+   "n_exact": 38
+  },
+  {
+   "id": 6,
+   "scene": 2,
+   "speaker": "Andrei",
+   "text": "Arborele de cacao crește doar aici, în locuri calde și umede, nu prea departe de Ecuator. Cel mai mult cacao se cultivă în Africa, în Coasta de Fildeș și în Ghana. Dar crește și în America de Sud, în Ecuador și în Brazilia, și în Asia, în Indonezia.",
+   "start": 103.60000000000001,
+   "end": 120.5,
+   "n_words": 48,
+   "n_exact": 48
+  },
+  {
+   "id": 7,
+   "scene": 2,
+   "speaker": "Andrei",
+   "text": "Arborele de cacao are nevoie de căldură în fiecare zi, de aer umed și de multă ploaie. Atunci de ce nu crește la noi? Pentru că în România iernile sunt geroase, cu zăpadă și îngheț, ca astăzi. Iar arborele de cacao nu suportă frigul deloc. Așa că… trebuie să plecăm departe! Prima oprire: Africa!",
+   "start": 121.42,
+   "end": 143.06,
+   "n_words": 54,
+   "n_exact": 53
+  },
+  {
+   "id": 8,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Am ajuns în Africa! Pe hartă, Ghana este în vestul continentului, pe malul Oceanului Atlantic. Uitați steagul ei: roșu, galben și verde, cu o stea neagră la mijloc. Ce cald e aici! Și ce soare!",
+   "start": 143.48,
+   "end": 159.38,
+   "n_words": 35,
+   "n_exact": 35
+  },
+  {
+   "id": 9,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Akwaaba! Asta înseamnă „Bun venit!” în limba twi, una dintre limbile din țara mea. Eu sunt Kofi și am opt ani. Bine ai venit în Ghana!",
+   "start": 160.48,
+   "end": 171.14,
+   "n_words": 26,
+   "n_exact": 23
+  },
+  {
+   "id": 10,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Salut, Kofi! Eu sunt Andrei, din România. Am venit să aflu de unde vine ciocolata.",
+   "start": 171.66,
+   "end": 177.28,
+   "n_words": 15,
+   "n_exact": 15
+  },
+  {
+   "id": 11,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Atunci ai venit unde trebuie! Mulți fermieri din Ghana cultivă cacao. Bunicul meu povestește că, acum aproape o sută cincizeci de ani, un fermier pe nume Tetteh Quarshie a adus aici semințe de cacao. De atunci, cacaoa a devenit foarte importantă pentru țara noastră.",
+   "start": 178.3,
+   "end": 198.22,
+   "n_words": 44,
+   "n_exact": 38
+  },
+  {
+   "id": 12,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Și cum e vremea la voi? Aveți și voi iarnă?",
+   "start": 198.7,
+   "end": 201.66,
+   "n_words": 10,
+   "n_exact": 10
+  },
+  {
+   "id": 13,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Nu, la noi e cald tot anul și nu ninge niciodată. Avem perioade cu ploi mari și perioade mai secetoase. Capitala noastră se numește Accra. E un oraș mare, lângă ocean, cu clădiri înalte, piețe pline de oameni și multe mașini. Dar avem și sate înconjurate de păduri verzi, unde oamenii cultivă pământul.",
+   "start": 202.3,
+   "end": 226.94,
+   "n_words": 53,
+   "n_exact": 52
+  },
+  {
+   "id": 14,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Ce fructe sunt acestea?",
+   "start": 227.35999999999999,
+   "end": 228.96,
+   "n_words": 4,
+   "n_exact": 4
+  },
+  {
+   "id": 15,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Mango, papaya, banane și ananas. Gustă! Cresc chiar aici, la noi.",
+   "start": 229.38,
+   "end": 236.52,
+   "n_words": 11,
+   "n_exact": 11
+  },
+  {
+   "id": 16,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Mmm, ce dulci sunt! Și ce limbă vorbiți?",
+   "start": 236.52,
+   "end": 241.08,
+   "n_words": 8,
+   "n_exact": 8
+  },
+  {
+   "id": 17,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Limba oficială este engleza, iar la școală învățăm în engleză. Dar în Ghana se vorbesc și multe alte limbi. Eu vorbesc engleza și twi, limba bunicilor mei. Vezi țesătura aceasta colorată? Se numește kente. Se țese de mână, în fâșii înguste, care apoi sunt cusute împreună. Iar muzica și dansul sunt peste tot: la sărbători, la nunți, chiar și pe stradă! Hai, vino cu mine la școală!",
+   "after": [
+    "schimbare de cadru: școala lui Kofi"
+   ],
+   "start": 242.16,
+   "end": 274.84,
+   "n_words": 67,
+   "n_exact": 64
+  },
+  {
+   "id": 18,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Uau, toți copiii poartă uniformă!",
+   "start": 275.45,
+   "end": 278.08,
+   "n_words": 5,
+   "n_exact": 4
+  },
+  {
+   "id": 19,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Da, la noi uniforma este obișnuită. Învățăm să citim, să scriem, să socotim și învățăm despre natură. În pauză jucăm fotbal sau sărim coarda.",
+   "start": 278.79,
+   "end": 290.98,
+   "n_words": 24,
+   "n_exact": 24
+  },
+  {
+   "id": 20,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Și noi ne jucăm în pauză! Și eu iubesc fotbalul! Școala ta e puțin diferită de a mea, dar seamănă mult.",
+   "start": 291.12,
+   "end": 298.76,
+   "n_words": 21,
+   "n_exact": 21
+  },
+  {
+   "id": 21,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Chiar așa! Toți copiii au nevoie de școală, de o familie care îi iubește, de prieteni și de joacă.",
+   "start": 299.36,
+   "end": 307.46,
+   "n_words": 19,
+   "n_exact": 19
+  },
+  {
+   "id": 22,
+   "scene": 3,
+   "speaker": "Andrei",
+   "text": "Mulțumesc, Kofi! N-o să te uit! Acum plec mai departe, peste ocean.",
+   "start": 308.78,
+   "end": 313.34,
+   "n_words": 13,
+   "n_exact": 13
+  },
+  {
+   "id": 23,
+   "scene": 3,
+   "speaker": "Kofi",
+   "text": "Drum bun, Andrei! Salută-i pe colegii tăi din România!",
+   "start": 314.1,
+   "end": 318.18,
+   "n_words": 10,
+   "n_exact": 10
+  },
+  {
+   "id": 24,
+   "scene": 4,
+   "speaker": "Andrei",
+   "text": "Am traversat Oceanul Atlantic și am ajuns în America de Sud, în Ecuador! Steagul are trei culori: galben, albastru și roșu, cu stema țării la mijloc.",
+   "start": 318.18,
+   "end": 329.44,
+   "n_words": 26,
+   "n_exact": 26
+  },
+  {
+   "id": 25,
+   "scene": 4,
+   "speaker": "Sofia",
+   "text": "¡Hola! ¡Buenos días! Eu sunt Sofia. Bine ai venit în Ecuador!",
+   "start": 329.9,
+   "end": 334.72,
+   "n_words": 11,
+   "n_exact": 11
+  },
+  {
+   "id": 26,
+   "scene": 4,
+   "speaker": "Andrei",
+   "text": "¡Hola, Sofia! Ce înseamnă „buenos días”?",
+   "start": 335.64,
+   "end": 338.68,
+   "n_words": 6,
+   "n_exact": 6
+  },
+  {
+   "id": 27,
+   "scene": 4,
+   "speaker": "Sofia",
+   "text": "Înseamnă „bună dimineața”. La noi se vorbește spaniola. Știi de ce se numește țara mea Ecuador? Pentru că Ecuatorul, linia imaginară de pe glob, trece chiar prin țara noastră! „Ecuador” înseamnă „ecuator” în limba spaniolă.",
+   "start": 339.90000000000003,
+   "end": 355.48,
+   "n_words": 35,
+   "n_exact": 34
+  },
+  {
+   "id": 28,
+   "scene": 4,
+   "speaker": "Andrei",
+   "text": "Deci acum sunt chiar lângă linia din mijlocul Pământului? Super!",
+   "start": 355.48,
+   "end": 360.02,
+   "n_words": 10,
+   "n_exact": 10
+  },
+  {
+   "id": 29,
+   "scene": 4,
+   "speaker": "Sofia",
+   "text": "Capitala noastră, Quito, este sus, în Munții Anzi, la aproape trei kilometri înălțime. Uite vulcanii acoperiți cu zăpadă! Cel mai înalt se numește Chimborazo.",
+   "start": 360.72,
+   "end": 371.9,
+   "n_words": 24,
+   "n_exact": 22
+  },
+  {
+   "id": 30,
+   "scene": 4,
+   "speaker": "Andrei",
+   "text": "Zăpadă? Dar sunteți lângă Ecuator!",
+   "start": 371.9,
+   "end": 375.08,
+   "n_words": 5,
+   "n_exact": 5
+  },
+  {
+   "id": 31,
+   "scene": 4,
+   "speaker": "Sofia",
+   "text": "Da, dar cu cât urci mai sus pe munte, cu atât e mai frig. Jos, în pădurea tropicală, e cald și umed. Acolo trăiesc papagali, maimuțe, broaște colorate, păsări colibri și mii de plante. Iar departe, în ocean, avem Insulele Galápagos, unde trăiesc țestoase uriașe!",
+   "start": 375.72,
+   "end": 396.88,
+   "n_words": 45,
+   "n_exact": 45
+  },
+  {
+   "id": 32,
+   "scene": 4,
+   "speaker": "Andrei",
+   "text": "Și tu ce faci după școală?",
+   "start": 397.46999999999997,
+   "end": 399.32,
+   "n_words": 6,
+   "n_exact": 6
+  },
+  {
+   "id": 33,
+   "scene": 4,
+   "speaker": "Sofia",
+   "text": "Mă joc cu prietenii și stau mult cu bunicul. Familia noastră cultivă cacao de mulți ani. Știai că arborele de cacao vine de aici, din America? Oamenii de știință au găsit urme de cacao veche de peste cinci mii de ani chiar în Ecuador!",
+   "start": 400.08,
+   "end": 415.58,
+   "n_words": 44,
+   "n_exact": 42
+  },
+  {
+   "id": 34,
+   "scene": 4,
+   "speaker": "Andrei",
+   "text": "Cinci mii de ani? Asta e foarte, foarte demult!",
+   "start": 416.36,
+   "end": 420.32,
+   "n_words": 9,
+   "n_exact": 6
+  },
+  {
+   "id": 35,
+   "scene": 4,
+   "speaker": "Sofia",
+   "text": "Mai târziu, mayașii și aztecii făceau din boabele de cacao o băutură. Dar nu era dulce ca ciocolata ta. Era amară, spumoasă și cu condimente! Aztecii foloseau boabele de cacao chiar și ca bani.",
+   "start": 421.04,
+   "end": 436.26,
+   "n_words": 34,
+   "n_exact": 31
+  },
+  {
+   "id": 36,
+   "scene": 4,
+   "speaker": "Andrei",
+   "text": "Bani din cacao? Incredibil!",
+   "start": 436.26,
+   "end": 439.28,
+   "n_words": 4,
+   "n_exact": 4
+  },
+  {
+   "id": 37,
+   "scene": 4,
+   "speaker": "Sofia",
+   "text": "Apoi, acum aproape cinci sute de ani, cacaoa a ajuns cu corăbiile în Europa. Acolo, oamenii au început să-i pună zahăr. Hai să vezi plantația bunicului!",
+   "start": 440.22,
+   "end": 451.98,
+   "n_words": 27,
+   "n_exact": 23
+  },
+  {
+   "id": 38,
+   "scene": 5,
+   "speaker": "Pedro",
+   "text": "Bine ai venit pe plantație, Andrei! Eu sunt Pedro, bunicul Sofiei. Acesta este arborele de cacao. Numele lui științific este Theobroma cacao, adică „hrana zeilor”.",
+   "start": 452.84000000000003,
+   "end": 466.04,
+   "n_words": 25,
+   "n_exact": 25
+  },
+  {
+   "id": 39,
+   "scene": 5,
+   "speaker": "Andrei",
+   "text": "Hrana zeilor? Ce nume frumos! Dar nu e chiar atât de înalt cum credeam.",
+   "start": 466.7,
+   "end": 472.38,
+   "n_words": 14,
+   "n_exact": 14
+  },
+  {
+   "id": 40,
+   "scene": 5,
+   "speaker": "Pedro",
+   "text": "Pe plantație, arborii au de obicei între patru și opt metri. Au frunze mari și lucioase și le place să crească la umbra unor copaci mai înalți, cum sunt bananierii. Un arbore tânăr dă primele fructe abia după câțiva ani. Uite florile: sunt mici, albe sau rozalii, și cresc direct pe trunchi!",
+   "start": 473.26,
+   "end": 495.84,
+   "n_words": 52,
+   "n_exact": 50
+  },
+  {
+   "id": 41,
+   "scene": 5,
+   "speaker": "Andrei",
+   "text": "Pe trunchi? Și fructele unde cresc?",
+   "start": 496.28000000000003,
+   "end": 499.14,
+   "n_words": 6,
+   "n_exact": 6
+  },
+  {
+   "id": 42,
+   "scene": 5,
+   "speaker": "Pedro",
+   "text": "Tot pe trunchi și pe ramurile groase. Arborele are nevoie de căldură, de ploaie, de sol bogat și de apă curată. De aceea avem grijă de natură. Fără pădure și fără apă, n-ar exista cacao.",
+   "start": 499.88,
+   "end": 515.14,
+   "n_words": 36,
+   "n_exact": 35
+  },
+  {
+   "id": 43,
+   "scene": 6,
+   "speaker": "Sofia",
+   "text": "Uite, Andrei, acesta este un fruct de cacao. I se mai spune și păstaie.",
+   "start": 515.5,
+   "end": 520.92,
+   "n_words": 14,
+   "n_exact": 14
+  },
+  {
+   "id": 44,
+   "scene": 6,
+   "speaker": "Andrei",
+   "text": "Seamănă cu un pepene mic și lunguieț!",
+   "start": 521.6800000000001,
+   "end": 524.08,
+   "n_words": 7,
+   "n_exact": 5
+  },
+  {
+   "id": 45,
+   "scene": 6,
+   "speaker": "Pedro",
+   "text": "Are între cincisprezece și treizeci de centimetri. Poate fi verde, galben, portocaliu, roșu sau mov. Hai să-l deschidem!",
+   "start": 525.0799999999999,
+   "end": 534.38,
+   "n_words": 19,
+   "n_exact": 17
+  },
+  {
+   "id": 46,
+   "scene": 6,
+   "speaker": "Andrei",
+   "text": "Înăuntru sunt multe boabe, învelite într-o pulpă albă!",
+   "start": 535.0,
+   "end": 538.72,
+   "n_words": 9,
+   "n_exact": 9
+  },
+  {
+   "id": 47,
+   "scene": 6,
+   "speaker": "Sofia",
+   "text": "Pulpa e dulce-acrișoară. Eu o gust uneori, e foarte bună!",
+   "start": 539.5,
+   "end": 544.38,
+   "n_words": 11,
+   "n_exact": 10
+  },
+  {
+   "id": 48,
+   "scene": 6,
+   "speaker": "Pedro",
+   "text": "Într-un fruct sunt între douăzeci și șaizeci de boabe. Boabele sunt comoara noastră: din ele se face ciocolata.",
+   "start": 544.38,
+   "end": 553.42,
+   "n_words": 19,
+   "n_exact": 17
+  },
+  {
+   "id": 49,
+   "scene": 7,
+   "speaker": "Pedro",
+   "text": "Fructele nu se coc toate deodată, așa că le culegem pe rând, doar pe cele coapte. Le recunoaștem după culoare. Recoltarea o fac numai adulții, pentru că folosim unelte tăioase. Tăiem fructul cu grijă, fără să rănim arborele, ca să rodească din nou.",
+   "start": 553.92,
+   "end": 571.64,
+   "n_words": 43,
+   "n_exact": 43
+  },
+  {
+   "id": 50,
+   "scene": 7,
+   "speaker": "Andrei",
+   "text": "Și apoi ce faceți?",
+   "start": 571.94,
+   "end": 573.96,
+   "n_words": 4,
+   "n_exact": 4
+  },
+  {
+   "id": 51,
+   "scene": 7,
+   "speaker": "Pedro",
+   "text": "Apoi desfacem fructele și scoatem boabele, cu pulpă cu tot. Cojile le lăsăm pe pământ, ca să hrănească solul.",
+   "start": 574.38,
+   "end": 582.34,
+   "n_words": 19,
+   "n_exact": 19
+  },
+  {
+   "id": 52,
+   "scene": 7,
+   "speaker": "Sofia",
+   "text": "Știai, Andrei, că pe plantație copiii nu au voie să facă munci grele sau periculoase? Copiii trebuie să meargă la școală și să se joace.",
+   "start": 583.04,
+   "end": 591.78,
+   "n_words": 25,
+   "n_exact": 25
+  },
+  {
+   "id": 53,
+   "scene": 7,
+   "speaker": "Pedro",
+   "text": "Așa este. Iar munca fermierilor trebuie plătită corect. Fiecare boabă ajunge în ciocolată datorită muncii multor oameni.",
+   "start": 592.36,
+   "end": 601.8,
+   "n_words": 17,
+   "n_exact": 17
+  },
+  {
+   "id": 54,
+   "scene": 7,
+   "speaker": "Andrei",
+   "text": "Data viitoare când mănânc ciocolată, o să mă gândesc la voi!",
+   "start": 602.46,
+   "end": 606.02,
+   "n_words": 11,
+   "n_exact": 11
+  },
+  {
+   "id": 55,
+   "scene": 8,
+   "speaker": "Andrei",
+   "text": "Oare boabele acestea au deja gust de ciocolată?",
+   "start": 606.92,
+   "end": 609.88,
+   "n_words": 8,
+   "n_exact": 8
+  },
+  {
+   "id": 56,
+   "scene": 8,
+   "speaker": "Pedro",
+   "text": "Ha-ha! Încă nu! Gustă una și o să vezi.",
+   "start": 609.88,
+   "end": 614.38,
+   "n_words": 10,
+   "n_exact": 8
+  },
+  {
+   "id": 57,
+   "scene": 8,
+   "speaker": "Andrei",
+   "text": "Puah! E amară!",
+   "start": 615.08,
+   "end": 616.76,
+   "n_words": 3,
+   "n_exact": 2
+  },
+  {
+   "id": 58,
+   "scene": 8,
+   "speaker": "Pedro",
+   "text": "Vezi? Acum sunt amare și nu miros a ciocolată. Mai întâi le punem la fermentat: le așezăm în lăzi de lemn sau în grămezi și le acoperim cu frunze de bananier. Le lăsăm acolo câteva zile, de obicei cinci până la șapte. Boabele se încălzesc singure, se fac maronii și încep să capete gust și aromă.",
+   "start": 617.54,
+   "end": 639.14,
+   "n_words": 56,
+   "n_exact": 52
+  },
+  {
+   "id": 59,
+   "scene": 9,
+   "speaker": "Pedro",
+   "text": "După fermentare, boabele trebuie uscate. Le întindem la soare și le întoarcem des, ca să se usuce peste tot. Durează cam o săptămână.",
+   "start": 639.8,
+   "end": 649.2,
+   "n_words": 23,
+   "n_exact": 23
+  },
+  {
+   "id": 60,
+   "scene": 9,
+   "speaker": "Sofia",
+   "text": "Iar dacă vin norii, eu strig repede: Bunicule, plouă! Și le acoperim împreună!",
+   "start": 649.7199999999999,
+   "end": 655.72,
+   "n_words": 13,
+   "n_exact": 13
+  },
+  {
+   "id": 61,
+   "scene": 9,
+   "speaker": "Andrei",
+   "text": "Acum boabele seamănă cu niște alune mici, maronii. Și miros mai bine!",
+   "start": 656.4000000000001,
+   "end": 661.48,
+   "n_words": 12,
+   "n_exact": 12
+  },
+  {
+   "id": 62,
+   "scene": 9,
+   "speaker": "Pedro",
+   "text": "Când sunt bine uscate, le punem în saci mari și le păstrăm într-un loc uscat. Acum sunt gata de drum.",
+   "start": 661.48,
+   "end": 669.18,
+   "n_words": 21,
+   "n_exact": 21
+  },
+  {
+   "id": 63,
+   "scene": 10,
+   "speaker": "Andrei",
+   "text": "Sacii sunt încărcați în camioane și duși la port. Acolo, macarale uriașe îi urcă pe vapoare.",
+   "start": 669.96,
+   "end": 676.96,
+   "n_words": 16,
+   "n_exact": 16
+  },
+  {
+   "id": 64,
+   "scene": 10,
+   "speaker": "Pedro",
+   "text": "Drumul pe mare durează câteva săptămâni. Drum bun, boabelor!",
+   "start": 677.82,
+   "end": 682.64,
+   "n_words": 9,
+   "n_exact": 9
+  },
+  {
+   "id": 65,
+   "scene": 10,
+   "speaker": "Sofia",
+   "text": "Drum bun și ție, Andrei! Să nu ne uiți!",
+   "start": 682.64,
+   "end": 686.06,
+   "n_words": 9,
+   "n_exact": 9
+  },
+  {
+   "id": 66,
+   "scene": 10,
+   "speaker": "Andrei",
+   "text": "N-o să vă uit niciodată! Mulțumesc, Sofia! Mulțumesc, bunicule Pedro! Acum plec împreună cu boabele, peste Oceanul Atlantic, spre Europa. Următoarea oprire: o fabrică de ciocolată!",
+   "start": 686.8199999999999,
+   "end": 700.1,
+   "n_words": 27,
+   "n_exact": 27
+  },
+  {
+   "id": 67,
+   "scene": 11,
+   "speaker": "Andrei",
+   "text": "Am ajuns în Belgia! Este o țară mică din vestul Europei, iar capitala ei este Bruxelles. Steagul are trei dungi verticale: negru, galben și roșu.",
+   "start": 700.1,
+   "end": 711.44,
+   "n_words": 25,
+   "n_exact": 25
+  },
+  {
+   "id": 68,
+   "scene": 11,
+   "speaker": "Marie",
+   "text": "Bun venit în fabrica noastră, Andrei! Eu sunt Marie. Belgia este cunoscută în toată lumea pentru ciocolata ei. Chiar aici, la Bruxelles, s-au inventat pralinele, bomboanele de ciocolată cu umplutură.",
+   "start": 711.44,
+   "end": 724.8,
+   "n_words": 31,
+   "n_exact": 30
+  },
+  {
+   "id": 69,
+   "scene": 11,
+   "speaker": "Andrei",
+   "text": "Pot să intru?",
+   "start": 725.66,
+   "end": 726.52,
+   "n_words": 3,
+   "n_exact": 3
+  },
+  {
+   "id": 70,
+   "scene": 11,
+   "speaker": "Marie",
+   "text": "Sigur! Dar mai întâi ne spălăm pe mâini și punem halatul și boneta. Într-o fabrică de ciocolată, totul trebuie să fie foarte curat. Și nu atingem utilajele, pentru că se mișcă repede și pot fi periculoase!",
+   "start": 727.4000000000001,
+   "end": 741.3,
+   "n_words": 37,
+   "n_exact": 35
+  },
+  {
+   "id": 71,
+   "scene": 12,
+   "speaker": "Marie",
+   "text": "Uite, au sosit boabele! Mai întâi le curățăm de praf, de pietricele și de bucățele de frunze. Apoi le sortăm, ca să păstrăm doar boabele bune. Pe urmă le prăjim în cuptoare mari, care se învârt.",
+   "start": 741.3,
+   "end": 755.52,
+   "n_words": 36,
+   "n_exact": 36
+  },
+  {
+   "id": 72,
+   "scene": 12,
+   "speaker": "Andrei",
+   "text": "Mmm! Acum chiar miroase a ciocolată!",
+   "start": 755.52,
+   "end": 759.3,
+   "n_words": 6,
+   "n_exact": 4
+  },
+  {
+   "id": 73,
+   "scene": 12,
+   "speaker": "Marie",
+   "text": "Prăjirea scoate la iveală aroma. Fiecare fabrică își alege cu grijă temperatura și timpul de prăjire. Așa, ciocolata fiecărei fabrici are gustul ei.",
+   "start": 760.18,
+   "end": 770.5,
+   "n_words": 23,
+   "n_exact": 23
+  },
+  {
+   "id": 74,
+   "scene": 13,
+   "speaker": "Marie",
+   "text": "După prăjire, spargem boabele și le scoatem coaja subțire. Bucățelele care rămân se numesc miez de cacao. Le măcinăm foarte fin. În timpul măcinării, miezul se încălzește, se topește și devine o pastă groasă și maronie: masa de cacao.",
+   "start": 771.26,
+   "end": 789.04,
+   "n_words": 39,
+   "n_exact": 39
+  },
+  {
+   "id": 75,
+   "scene": 13,
+   "speaker": "Andrei",
+   "text": "Pot să gust?",
+   "start": 790.14,
+   "end": 791.04,
+   "n_words": 3,
+   "n_exact": 2
+  },
+  {
+   "id": 76,
+   "scene": 13,
+   "speaker": "Marie",
+   "text": "Poți, dar e amară! Nu are deloc zahăr.",
+   "start": 792.16,
+   "end": 795.4,
+   "n_words": 8,
+   "n_exact": 8
+  },
+  {
+   "id": 77,
+   "scene": 13,
+   "speaker": "Andrei",
+   "text": "Iar amară? Bine că nu e gata!",
+   "start": 795.92,
+   "end": 798.86,
+   "n_words": 7,
+   "n_exact": 7
+  },
+  {
+   "id": 78,
+   "scene": 13,
+   "speaker": "Marie",
+   "text": "Prin presarea masei de cacao obținem două lucruri: untul de cacao, o grăsime gălbuie, și pudra de cacao, pe care o folosim la prăjituri și la cacaua caldă.",
+   "start": 799.42,
+   "end": 809.92,
+   "n_words": 28,
+   "n_exact": 27
+  },
+  {
+   "id": 79,
+   "scene": 14,
+   "speaker": "Marie",
+   "text": "Acum punem ingredientele după rețetă: masă de cacao, unt de cacao și zahăr. Pentru ciocolata cu lapte adăugăm și lapte praf.",
+   "start": 810.58,
+   "end": 819.84,
+   "n_words": 21,
+   "n_exact": 21
+  },
+  {
+   "id": 80,
+   "scene": 14,
+   "speaker": "Andrei",
+   "text": "Exact ce scria pe ambalajul tabletei mele!",
+   "start": 819.84,
+   "end": 823.1,
+   "n_words": 7,
+   "n_exact": 7
+  },
+  {
+   "id": 81,
+   "scene": 14,
+   "speaker": "Marie",
+   "text": "Vezi? Acum știi de unde vine fiecare ingredient. Zahărul se face din trestie de zahăr sau din sfeclă de zahăr, care crește și în România. Iar laptele vine de la vaci. Cât punem din fiecare schimbă gustul ciocolatei.",
+   "start": 823.1,
+   "end": 838.2,
+   "n_words": 38,
+   "n_exact": 37
+  },
+  {
+   "id": 82,
+   "scene": 15,
+   "speaker": "Marie",
+   "text": "Ghici câte feluri de ciocolată facem!",
+   "start": 838.2,
+   "end": 841.04,
+   "n_words": 6,
+   "n_exact": 6
+  },
+  {
+   "id": 83,
+   "scene": 15,
+   "speaker": "Andrei",
+   "text": "Hmm… trei?",
+   "start": 841.04,
+   "end": 843.2,
+   "n_words": 2,
+   "n_exact": 2
+  },
+  {
+   "id": 84,
+   "scene": 15,
+   "speaker": "Marie",
+   "text": "Bravo! Ciocolata neagră are multă cacao și un gust intens, puțin amărui. Ciocolata cu lapte are un gust mai dulce și mai delicat. Iar ciocolata albă…",
+   "start": 844.1800000000001,
+   "end": 855.9,
+   "n_words": 26,
+   "n_exact": 26
+  },
+  {
+   "id": 85,
+   "scene": 15,
+   "speaker": "Andrei",
+   "text": "Ea nu are deloc cacao?",
+   "start": 855.9,
+   "end": 857.96,
+   "n_words": 5,
+   "n_exact": 5
+  },
+  {
+   "id": 86,
+   "scene": 15,
+   "speaker": "Marie",
+   "text": "Are unt de cacao, dar nu are masă de cacao. De aceea e albă, nu maro! Pe ambalaj scrie și câtă cacao are tableta. Cu cât numărul e mai mare, cu atât gustul e mai intens.",
+   "start": 858.86,
+   "end": 870.78,
+   "n_words": 36,
+   "n_exact": 34
+  },
+  {
+   "id": 87,
+   "scene": 16,
+   "speaker": "Marie",
+   "text": "Acum amestecăm ingredientele și le rafinăm. Adică le trecem printre niște cilindri care le macină până devin atât de fine, încât nu le mai simți pe limbă.",
+   "start": 870.78,
+   "end": 882.14,
+   "n_words": 27,
+   "n_exact": 27
+  },
+  {
+   "id": 88,
+   "scene": 16,
+   "speaker": "Andrei",
+   "text": "Și apoi?",
+   "start": 882.14,
+   "end": 883.68,
+   "n_words": 2,
+   "n_exact": 2
+  },
+  {
+   "id": 89,
+   "scene": 16,
+   "speaker": "Marie",
+   "text": "Urmează conșarea: ciocolata este amestecată încet, ore în șir, uneori chiar zile întregi. Așa devine fină ca mătasea și capătă o aromă bogată.",
+   "start": 884.36,
+   "end": 895.7,
+   "n_words": 23,
+   "n_exact": 23
+  },
+  {
+   "id": 90,
+   "scene": 16,
+   "speaker": "Andrei",
+   "text": "Atâta timp de amestecat? Bine că o face mașina!",
+   "start": 895.7,
+   "end": 899.84,
+   "n_words": 9,
+   "n_exact": 9
+  },
+  {
+   "id": 91,
+   "scene": 16,
+   "speaker": "Marie",
+   "text": "Ultimul pas este temperarea. Încălzim ciocolata, o răcim, apoi o încălzim puțin din nou, la temperaturi foarte exacte. Datorită temperării, tableta este lucioasă și face „crac” când o rupi.",
+   "start": 900.6,
+   "end": 914.4,
+   "n_words": 29,
+   "n_exact": 29
+  },
+  {
+   "id": 92,
+   "scene": 16,
+   "speaker": "Andrei",
+   "text": "Ca tableta mea! Acum știu de ce face „crac”!",
+   "start": 914.91,
+   "end": 918.18,
+   "n_words": 9,
+   "n_exact": 9
+  },
+  {
+   "id": 93,
+   "scene": 17,
+   "speaker": "Marie",
+   "text": "Ciocolata lichidă este turnată în forme. În unele tablete punem nuci, alune sau stafide. Apoi formele sunt scuturate ușor, ca să iasă bulele de aer.",
+   "start": 918.9200000000001,
+   "end": 929.8,
+   "n_words": 25,
+   "n_exact": 25
+  },
+  {
+   "id": 94,
+   "scene": 17,
+   "speaker": "Andrei",
+   "text": "Și cum se face tare?",
+   "start": 929.8,
+   "end": 931.72,
+   "n_words": 5,
+   "n_exact": 5
+  },
+  {
+   "id": 95,
+   "scene": 17,
+   "speaker": "Marie",
+   "text": "Formele trec printr-un tunel rece, unde ciocolata se răcește și se întărește.",
+   "start": 932.56,
+   "end": 937.66,
+   "n_words": 13,
+   "n_exact": 13
+  },
+  {
+   "id": 96,
+   "scene": 17,
+   "speaker": "Andrei",
+   "text": "Din lichidă devine solidă!",
+   "start": 937.66,
+   "end": 940.5,
+   "n_words": 4,
+   "n_exact": 4
+  },
+  {
+   "id": 97,
+   "scene": 17,
+   "speaker": "Marie",
+   "text": "Exact! La sfârșit, întoarcem formele, iar tabletele ies gata făcute.",
+   "start": 940.5,
+   "end": 946.44,
+   "n_words": 10,
+   "n_exact": 10
+  },
+  {
+   "id": 98,
+   "scene": 18,
+   "speaker": "Marie",
+   "text": "Tabletele sunt învelite, primesc o etichetă cu ingredientele și sunt puse în cutii. De aici pleacă spre magazine din multe țări.",
+   "start": 947.4399999999999,
+   "end": 955.58,
+   "n_words": 21,
+   "n_exact": 21
+  },
+  {
+   "id": 99,
+   "scene": 18,
+   "speaker": "Andrei",
+   "text": "Poate chiar și în România! Vă mulțumesc pentru tot, doamna Marie!",
+   "start": 955.58,
+   "end": 960.46,
+   "n_words": 11,
+   "n_exact": 10
+  },
+  {
+   "id": 100,
+   "scene": 18,
+   "speaker": "Marie",
+   "text": "Cu drag, Andrei! Poftă bună… dar cu măsură!",
+   "start": 960.46,
+   "end": 965.12,
+   "n_words": 8,
+   "n_exact": 8
+  },
+  {
+   "id": 101,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Am ajuns acasă! Hai să ne uităm în jurnalul meu de călătorie. Am plecat din România și am ajuns în Ghana, în Africa, unde l-am cunoscut pe Kofi. Apoi am traversat oceanul până în Ecuador, în America de Sud, la Sofia și la bunicul Pedro. De acolo, boabele de cacao au plecat cu vaporul până în Belgia, la fabrica doamnei Marie. Și acum iată-mă din nou în România!",
+   "start": 965.12,
+   "end": 991.66,
+   "n_words": 70,
+   "n_exact": 68
+  },
+  {
+   "id": 102,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Arborele de cacao crește în zonele calde, lângă Ecuator. Fructele sunt culese, boabele sunt scoase, fermentate și uscate. Apoi călătoresc cu vaporul până la fabrică. Acolo sunt curățate, prăjite, măcinate, amestecate cu zahăr și lapte, turnate în forme, răcite și ambalate.",
+   "start": 992.72,
+   "end": 1013.38,
+   "n_words": 41,
+   "n_exact": 41
+  },
+  {
+   "id": 103,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Acum e rândul vostru! Să vedem ce ați reținut.",
+   "start": 1013.84,
+   "end": 1017.18,
+   "n_words": 9,
+   "n_exact": 9
+  },
+  {
+   "id": 104,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Pe ce continente se cultivă arborele de cacao? De ce are nevoie ca să crească?",
+   "after": [
+    "pauză 6–8 secunde"
+   ],
+   "start": 1018.08,
+   "end": 1023.36,
+   "n_words": 15,
+   "n_exact": 15
+  },
+  {
+   "id": 105,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Unde se găsesc boabele de cacao? Ce se întâmplă cu ele după recoltare?",
+   "after": [
+    "pauză 6–8 secunde"
+   ],
+   "start": 1024.0,
+   "end": 1028.74,
+   "n_words": 13,
+   "n_exact": 13
+  },
+  {
+   "id": 106,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Care sunt ingredientele ciocolatei? Ce tipuri de ciocolată cunoașteți?",
+   "after": [
+    "pauză 6–8 secunde"
+   ],
+   "start": 1028.74,
+   "end": 1034.32,
+   "n_words": 9,
+   "n_exact": 9
+  },
+  {
+   "id": 107,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Ce au în comun copiii din țările pe care le-am vizitat?",
+   "after": [
+    "pauză 6–8 secunde"
+   ],
+   "start": 1034.52,
+   "end": 1037.98,
+   "n_words": 12,
+   "n_exact": 12
+  },
+  {
+   "id": 108,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "De ce trebuie să mâncăm ciocolată cu măsură?",
+   "after": [
+    "pauză 6–8 secunde",
+    "sosesc prietenii lui Andrei"
+   ],
+   "start": 1038.62,
+   "end": 1041.66,
+   "n_words": 8,
+   "n_exact": 8
+  },
+  {
+   "id": 109,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Prieteni, am adus ciocolată! Hai s-o împărțim. Câte o bucățică pentru fiecare, nu toată tableta deodată! Ciocolata e bună, dar are mult zahăr, așa că o mâncăm cu măsură și apoi ne spălăm pe dinți. Și nu aruncăm nimic, pentru că în fiecare bucățică e munca multor oameni.",
+   "start": 1042.3,
+   "end": 1060.54,
+   "n_words": 49,
+   "n_exact": 48
+  },
+  {
+   "id": 110,
+   "scene": 19,
+   "speaker": "Andrei",
+   "text": "Am plecat în căutarea secretului ciocolatei și am descoperit mult mai mult decât atât. Am cunoscut țări îndepărtate, oameni harnici, copii asemenea mie și o natură minunată. Acum știu că fiecare bucățică de ciocolată ascunde o poveste despre natură, muncă, pricepere și prietenie.",
+   "start": 1061.1000000000001,
+   "end": 1080.86,
+   "n_words": 43,
+   "n_exact": 43
+  }
+ ],
+ "duration": 1081.739625
+}

@@ -1,0 +1,30 @@
+Surse de referință folosite pentru film / Reference sources used
+===============================================================
+
+1. Referințe furnizate în proiect (folderul refferences/)
+   - maps-flags/: steagurile României, Ghanei, Ecuadorului, Belgiei; hărți de localizare;
+     glob. Steagul Ecuadorului din film este redat după "ecuador flag.png" (stema oficială).
+   - romania/, ghana/, ecuador/, plantation/: fotografii de referință pentru fructe
+     (mango, papaya, banane, ananas), pădurea amazoniană, colibri, papagal,
+     arborele de cacao și fructul (păstaia) de cacao.
+
+2. Fapte și conținut: facts.md și script/scenariu.txt (din proiect).
+
+3. Hărți: Natural Earth (naturalearthdata.com), domeniu public —
+   ne_110m_land, ne_110m_admin_0_countries, ne_50m_admin_0_countries
+   (descărcate prin GitHub, assets/geo/). Proiecții: Equal Earth și ortografică.
+
+4. Fonturi: Baloo 2 și Nunito — SIL Open Font License 1.1 (google/fonts pe GitHub),
+   licențele în assets/fonts/.
+
+5. Referințe suplimentare (Wikimedia Commons / Unsplash / Pexels):
+   S-a încercat descărcarea de imagini suplimentare de pe Wikimedia Commons
+   (flori de cacao pe trunchi, fermentare, uscare, Chimborazo, Quito, Accra).
+   Serverul a răspuns cu limitare de rată (HTTP 429) și gazda de imagini a fost
+   blocată de proxy-ul mediului, așa că NU s-a descărcat nicio imagine nouă.
+   Conform README.md, elementele fără referință foto au fost desenate după
+   cunoștințe sigure și după facts.md (ex.: flori și păstăi pe trunchi —
+   cauliflorie; Chimborazo larg, cu ghețari; Cotopaxi conic; case albe cu
+   acoperiș de țiglă în Quito; drumul navei Pacific → Canalul Panama → Atlantic).
+   Toate desenele din film sunt create în cod; nu se folosește nicio imagine
+   externă direct în cadru (în afară de forma steagului Ecuadorului, redesenată).
