@@ -11,7 +11,7 @@ from .puppet import Pose
 from .envs import (to_screen, layer, sky, ghana_street, crowd, ghana_school, ecuador_andes, hummingbird,
                    plantation, plantation_fg_tree)
 from .world import (draw_globe, label_pill, passport_stamp, draw_flag, arrow, ROUTE_GH_EC, CITIES)
-from .props import (cocoa_pod, cocoa_pod_open, cocoa_tree, cocoa_bean, leaf, fruit, palm_tree, mountain, cloud,
+from .props import (cocoa_flower, cocoa_pod, cocoa_pod_open, cocoa_tree, cocoa_bean, leaf, fruit, palm_tree, mountain, cloud,
                     house, banana_plant, chocolate_bar)
 from .props2 import *
 from .common import *

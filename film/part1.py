@@ -109,6 +109,17 @@ def wrapper_back(c, x, y, w, h, ctx):
     for k in range(6):
         c.drawLine(-w / 2 + k * w / 6 + 20, -h / 2 + 46, -w / 2 + k * w / 6 + 40, h / 2 - 46, stroke("#e8d4aa", 2))
     c.restore()
+    # small print (unreadable lines) until Andrei starts reading
+    fine = 1 - ctx.ap(1, "Ingrediente", 0.4)
+    if fine > 0:
+        for k in range(6):
+            ln = (0.82, 0.6, 0.74, 0.5, 0.68, 0.4)[k]
+            y = -h / 2 + 140 + k * 62
+            p_ = skia.Path(); p_.moveTo(-w / 2 + 90, y)
+            for j in range(1, 30):
+                x = -w / 2 + 90 + (w - 180) * ln * j / 29
+                p_.lineTo(x, y + 4 * math.sin(j * 2.1 + k))
+            c.drawPath(p_, stroke("#8a6a4a", 7, int(150 * fine)))
     draw_text(c, "Ingrediente:", -w / 2 + 90, -h / 2 + 160, 84, "#6b2a14", weight=800, align="left",
               ) if ctx.ap(1, "Ingrediente", 0.3) > 0 else None
     items = [("zahăr", "zahăr"), ("masă de cacao", "masă"), ("unt de cacao", "unt"), ("lapte praf", "lapte")]
@@ -585,7 +596,7 @@ def sh_s2_africa(c, ctx, t):
     if k > 0:
         pr = 120 + 30 * math.sin(ctx.T * 6)
         c.drawCircle(x, y, pr * ease_out_back(min(1, k)), stroke("#d8322a", 8, 200))
-    label_pill(c, "Prima oprire: Africa!", W / 2, 140, 62, appear=ctx.ap(7, "Prima"), bg="#ffe7b8")
+    label_pill(c, "Prima oprire: Africa!", W / 2, 300, 62, appear=ctx.ap(7, "Prima"), bg="#ffe7b8")
     rx, ry = map_pt(26.1, 44.4, cam)
     pin(c, rx, ry, 1.0)
     label_pill(c, "România", rx + 30, ry - 100, 36, appear=1.0)
