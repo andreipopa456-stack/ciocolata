@@ -18,5 +18,5 @@ for s in segs:
     res.append({"start": s.start, "end": s.end, "text": s.text,
                 "words": [{"w": w.word, "s": w.start, "e": w.end, "p": w.probability} for w in s.words]})
     print(f"[{s.start:7.2f}-{s.end:7.2f}] {s.text}", flush=True)
-json.dump({"duration": info.duration, "segments": res}, open(out, "w"), ensure_ascii=False, indent=1)
+json.dump({"duration": info.duration, "segments": res}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("done in", time.time() - t0)

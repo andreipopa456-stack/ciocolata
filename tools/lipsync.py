@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RHUBARB = os.environ.get("RHUBARB", "/tmp/claude-0/s/944409723013/scratchpad/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb")
 AUDIO = os.path.join(ROOT, "audio", "ElevenLabs_Untitled_project.mp3")
-D = json.load(open(os.path.join(ROOT, "output/align/lines.json")))
+D = json.load(open(os.path.join(ROOT, "output/align/lines.json"), encoding="utf-8"))
 tmp = tempfile.mkdtemp()
 PAD = 0.08
 
@@ -29,9 +29,9 @@ if len(sys.argv) > 1:
     ids = set(int(x) for x in sys.argv[1:])
     lines = [l for l in lines if l["id"] in ids]
 path = os.path.join(ROOT, "output/align/visemes.json")
-res = json.load(open(path)) if os.path.exists(path) else {}
+res = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
 with ThreadPoolExecutor(4) as ex:
     for lid, cues in ex.map(run, lines):
         res[str(lid)] = cues
         print(lid, len(cues), flush=True)
-json.dump(res, open(path, "w"))
+json.dump(res, open(path, "w", encoding="utf-8"))

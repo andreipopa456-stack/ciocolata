@@ -51,7 +51,7 @@ def cut_point(t_hint, lo, hi):
 
 
 def build():
-    d = json.load(open(LINES))
+    d = json.load(open(LINES, encoding="utf-8"))
     L, dur = d["lines"], d["duration"]
     holds = []
     for kind, anchor, sec in HOLDS_PLAN:
@@ -68,7 +68,7 @@ def build():
             t = cut_point(L[i]["end"], L[i]["end"] - 0.1, L[i + 1]["start"] + 0.1)
         holds.append({"kind": kind, "at": round(t, 3), "dur": sec})
     holds.sort(key=lambda h: h["at"])
-    json.dump({"fps": FPS, "audio_duration": dur, "holds": holds}, open(TL, "w"), indent=1)
+    json.dump({"fps": FPS, "audio_duration": dur, "holds": holds}, open(TL, "w", encoding="utf-8"), indent=1)
     return holds
 
 
@@ -76,7 +76,7 @@ def build():
 def holds():
     if not os.path.exists(TL):
         build()
-    return json.load(open(TL))["holds"]
+    return json.load(open(TL, encoding="utf-8"))["holds"]
 
 
 def a2f(t):
@@ -103,7 +103,7 @@ def f2a(tf):
 
 
 def film_duration():
-    a = json.load(open(TL))
+    a = json.load(open(TL, encoding="utf-8"))
     return a["audio_duration"] + sum(h["dur"] for h in a["holds"])
 
 

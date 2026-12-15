@@ -18,7 +18,7 @@ def run(*a):
 
 def main():
     lst = os.path.join(R, "final_concat.txt")
-    with open(lst, "w") as f:
+    with open(lst, "w", encoding="utf-8") as f:
         for i in range(1, 5):
             f.write(f"file '{os.path.join(R, f'part{i}_video.mp4')}'\n")
     video = os.path.join(R, "film_video.mp4")

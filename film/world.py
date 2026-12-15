@@ -101,7 +101,7 @@ def equal_earth(lon, lat):
 
 @functools.lru_cache(None)
 def land_polys(res="110m"):
-    d = json.load(open(os.path.join(GEO, f"ne_{res}_land.geojson")))
+    d = json.load(open(os.path.join(GEO, f"ne_{res}_land.geojson"), encoding="utf-8"))
     out = []
     for f in d["features"]:
         g = f["geometry"]
@@ -113,7 +113,7 @@ def land_polys(res="110m"):
 
 @functools.lru_cache(None)
 def country_polys(iso):
-    d = json.load(open(os.path.join(GEO, "ne_50m_admin_0_countries.geojson")))
+    d = json.load(open(os.path.join(GEO, "ne_50m_admin_0_countries.geojson"), encoding="utf-8"))
     for f in d["features"]:
         p = f["properties"]
         if p.get("ISO_A3") == iso or p.get("ADM0_A3") == iso:

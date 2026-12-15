@@ -10,7 +10,7 @@ sr = 16000
 pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "audio/ElevenLabs_Untitled_project.mp3", "-ac", "1", "-ar",
                       str(sr), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 y = np.frombuffer(pcm, np.float32)
-L = json.load(open("output/align/lines.json"))["lines"]
+L = json.load(open("output/align/lines.json", encoding="utf-8"))["lines"]
 X, f0s = [], []
 for ln in L:
     seg = y[int(ln["start"] * sr): int(ln["end"] * sr)]
@@ -45,5 +45,5 @@ for w in wrong:
     out.append(f"  line {w[0]} (scene {w[1]}): script={w[2]} acoustic={w[3]}  «{w[4]}…»")
 out.append("Median pitch per speaker (Hz): " + ", ".join(
     f"{s} {np.median([f for f, l in zip(f0s, labels) if l == s]):.0f}" for s in spk))
-open("output/align/speaker_check.txt", "w").write("\n".join(out) + "\n")
+open("output/align/speaker_check.txt", "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("\n".join(out))

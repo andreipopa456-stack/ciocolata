@@ -58,7 +58,7 @@ def main():
     for p in procs:
         p.join()
     lst = os.path.join(seg_dir, "list.txt")
-    open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
+    open(lst, "w", encoding="utf-8").write("".join(f"file '{s}'\n" for s in segs))
     out = a.out or os.path.join(ROOT, "output", "render", f"{a.part}_video.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
     print("done", out, f"{(time.time() - t0) / 60:.1f} min", f"frames {f0}-{f1}")

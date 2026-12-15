@@ -118,8 +118,8 @@ def write_srt(path, cs):
 
 if __name__ == "__main__":
     build()
-    words = json.load(open("output/align/words.json"))
-    d = json.load(open("output/align/lines.json"))
+    words = json.load(open("output/align/words.json", encoding="utf-8"))
+    d = json.load(open("output/align/lines.json", encoding="utf-8"))
     write_srt("output/align/subtitles_audio.srt", cues(words, lambda t: t))
     write_srt("output/subtitles_ro.srt", cues(words, a2f))
     with open("output/scene_timecodes.txt", "w", encoding="utf-8") as f:
@@ -138,4 +138,4 @@ if __name__ == "__main__":
             f.write(f"  {h['kind']:<12} la voce {mmss(h['at'])}  -> film {mmss(h['at'] + off)}  +{h['dur']:.1f} s\n")
             off += h["dur"]
         f.write(f"\nDurata filmului: {mmss(film_duration())}\n")
-    print(open("output/scene_timecodes.txt").read())
+    print(open("output/scene_timecodes.txt", encoding="utf-8").read())

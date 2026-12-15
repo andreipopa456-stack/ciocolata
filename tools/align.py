@@ -63,7 +63,7 @@ def main():
         for t in tokens(ln["text"]):
             words.append({"w": t, "n": norm(t), "line": ln["id"], "scene": ln["scene"],
                           "speaker": ln["speaker"]})
-    wx = json.load(open(WHISPER))
+    wx = json.load(open(WHISPER, encoding="utf-8"))
     hw = []
     for seg in wx["segments"]:
         for w in seg["words"]:
@@ -108,9 +108,9 @@ def main():
         sc["start"] = first["start"]
     for i, sc in enumerate(scenes):
         sc["end"] = scenes[i + 1]["start"] if i + 1 < len(scenes) else wx["duration"]
-    json.dump(words, open("output/align/words.json", "w"), ensure_ascii=False, indent=0)
+    json.dump(words, open("output/align/words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump({"scenes": scenes, "lines": lines, "duration": wx["duration"]},
-              open("output/align/lines.json", "w"), ensure_ascii=False, indent=1)
+              open("output/align/lines.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"script words {len(words)}, whisper words {len(hw)}, exact matches {matched} "
           f"({100 * matched / len(words):.1f}%)")
     for w in words:

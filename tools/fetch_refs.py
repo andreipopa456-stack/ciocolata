@@ -28,8 +28,8 @@ def search(q, n):
     return pages
 
 def main(plan_file):
-    plan = json.load(open(plan_file))
-    log = open("refferences/sources_used.txt", "a")
+    plan = json.load(open(plan_file, encoding="utf-8"))
+    log = open("refferences/sources_used.txt", "a", encoding="utf-8")
     for folder, queries in plan.items():
         os.makedirs(f"refferences/{folder}", exist_ok=True)
         for q, n in queries:
