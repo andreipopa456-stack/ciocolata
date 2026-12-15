@@ -22,11 +22,11 @@ def norm(s):
 
 class Data:
     def __init__(self):
-        self.words = json.load(open(os.path.join(ALIGN, "words.json")))
-        d = json.load(open(os.path.join(ALIGN, "lines.json")))
+        self.words = json.load(open(os.path.join(ALIGN, "words.json"), encoding="utf-8"))
+        d = json.load(open(os.path.join(ALIGN, "lines.json"), encoding="utf-8"))
         self.lines = d["lines"]
         self.scenes = d["scenes"]
-        vis = json.load(open(os.path.join(ALIGN, "visemes.json")))
+        vis = json.load(open(os.path.join(ALIGN, "visemes.json"), encoding="utf-8"))
         self.vis = {int(k): (np.array([c[0] for c in v]), [c[1] for c in v]) for k, v in vis.items()}
         self.by_line = {}
         for i, w in enumerate(self.words):
@@ -208,7 +208,11 @@ def blend(a, b, f):
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         return a + (b - a) * f
     if isinstance(a, tuple) and isinstance(b, tuple):
-        return tuple(x + (y - x) * f for x, y in zip(a, b))
+        # different lengths (e.g. an arm with the optional 3rd value): the missing values come from the other key
+        n = max(len(a), len(b))
+        a = tuple(a) + tuple(b[len(a):n])
+        b = tuple(b) + tuple(a[len(b):n])
+        return tuple(x if y is None else y if x is None else x + (y - x) * f for x, y in zip(a, b))
     return b if f > 0.5 else a
 
 

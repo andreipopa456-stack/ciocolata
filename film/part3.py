@@ -149,7 +149,7 @@ def sh_s11_wash(c, ctx, t):
     fig.draw(c, 760, G, 1.08, pa)
     mtr = Track([(ctx.at(70), dict(armR=(70, 30), handR="point", look=(-0.6, 0.3))),
                  (coat_t, dict(armR=(110, 40), handR="open", look=(-0.6, -0.2))),
-                 (ctx.at(70, "boneta"), dict(armR=(150, 120), handR="open", look=(-0.5, -0.3)))])
+                 (ctx.at(70, "boneta"), dict(armR=(150, 80), handR="open", look=(-0.5, -0.3)))])
     pm = act(ctx, "Marie", base=M_BASE, track=mtr, listen_to="Andrei")
     MARIE.draw(c, 1130, G, 1.0, pm)
     c.restore()
@@ -528,7 +528,7 @@ def sh_s14_sources(c, ctx, t):
 def sh_s15_guess(c, ctx, t):
     cam = {"x": 0, "zoom": 1.12, "y": -40}
     hall(c, ctx, cam)
-    mtr = Track([(ctx.at(82), dict(armR=(90, 120), handR="open", brows=0.9, smile=1.0, expr="wink")),
+    mtr = Track([(ctx.at(82), dict(armR=(60, 90), handR="open", brows=0.9, smile=1.0, expr="wink")),
                  (ctx.at(82, "câte"), dict(expr=None)),
                  (ctx.at(84), dict(armR=(150, 40), handR="open", armL=(150, 40), handL="open", smile=1.0, brows=1.0))])
     atr = Track([(ctx.at(83), dict(armR=(60, 140), handR="open", expr="think", look=(0.3, -0.6))),
@@ -692,7 +692,7 @@ def sh_s17_crac(c, ctx, t):
     atr = Track([(ctx.at(92) - 0.3, dict(armR=(60, 130), handR="hold", armL=(60, 130), handL="hold", smile=1.0, brows=0.9,
                                          look=(0.0, 0.4), turn=0.1)),
                  (snap, dict(armR=(80, 110), armL=(80, 110), smile=1.0, brows=1.0)),
-                 (snap + 0.3, dict(armR=(100, 100), armL=(100, 100), look=(0.0, -0.3)))])
+                 (snap + 0.3, dict(armR=(70, 60), armL=(70, 60), look=(0.0, -0.3)))])
     layer(c, cam, 1.0)
     pa = act(ctx, "Andrei", base=dict(turn=0.1, smile=0.8), track=atr)
     A_FAC.draw(c, 960, G, 1.1, pa)

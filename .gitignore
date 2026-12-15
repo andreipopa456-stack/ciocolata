@@ -20,3 +20,12 @@ output/stills2/
 output/stills3/
 output/stills4/
 output/stills4b/
+output/stills_test/
+output/arms_before/
+output/arms_work/
+output/arms_film*/
+output/shots.txt
+# AI models / generated backgrounds work dirs (large)
+models/
+*.safetensors
+*.ckpt

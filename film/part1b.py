@@ -76,7 +76,7 @@ def sh_s3_street(c, ctx, t):
     walk = 1 - kin
     ltr = Track([(ctx.at(8, "Ce") - 0.1, dict(turn=0.1, armR=(30, 150), handR="open", smile=0.6, brows=0.6,
                                               look=(0, -0.6))),
-                 (ctx.at(8, "soare"), dict(armR=(150, 130), handR="open", look=(0.3, -0.9))),
+                 (ctx.at(8, "soare"), dict(armR=(150, 100), handR="open", look=(0.3, -0.9))),
                  (ctx.at(9) - 0.5, dict(turn=0.5, armR=(8, 12), look=(0.7, 0), brows=0.9, smile=0.9)),
                  (ctx.at(10), dict(armR=(150, 40), handR="wave", smile=1.0)),
                  (ctx.at(10, "Eu") + 0.2, dict(armR=(40, 120), handR="open")),

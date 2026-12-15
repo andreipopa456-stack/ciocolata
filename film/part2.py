@@ -474,7 +474,7 @@ def sh_s7_cut(c, ctx, t):
     for k in range(3):
         cocoa_pod(c, 900 + k * 60, G - 120, 90, angle=80, color=("orange", "yellow", "red")[k], lw=2, stalk=False)
     swing = math.sin(clamp01((ctx.T - cut - 0.3) / 0.6) * math.pi)
-    pp = act(ctx, "Pedro", base=dict(turn=-0.5, armR=(110 + 35 * swing, 60 - 50 * swing), handR="fist",
+    pp = act(ctx, "Pedro", base=dict(turn=-0.5, armR=(55 + 20 * swing, 80 - 40 * swing, 0.9), handR="fist",
                                       look=(-0.7, -0.4), smile=0.5))
     PEDRO.draw(c, 1160, G, 0.95, pp)
     hx, hy = PEDRO.hand_pos(1160, G, 0.95, pp, "R")

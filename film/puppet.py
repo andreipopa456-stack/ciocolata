@@ -25,7 +25,10 @@ class Pose(dict):
         head_nod=0.0,      # px vertical head offset (nods)
         lean=0.0,          # body lean degrees
         bob=0.0,           # vertical body offset (breathing / walking)
-        # arms: a = shoulder angle (0 down, + outward), e = elbow bend (+ toward body/up)
+        # arms: (a, e[, fwd]) a = shoulder angle (0 down, 90 out to the side, 180 straight up),
+        # e = elbow bend (the forearm folds toward the body below the shoulder line, toward the head above it),
+        # fwd = optional: how far the hand comes forward (+) or back (-) in 3/4 views (default from the bend).
+        # Named poses: ARM_POSES below.
         armL=(8, 10), armR=(8, 10),
         handL="open", handR="open",   # open | fist | point | hold | wave
         # legs: hip angle (+ outward / forward), knee bend
@@ -53,6 +56,35 @@ class Pose(dict):
         p = Pose(**self)
         p.update(kw)
         return p
+
+
+# Named arm poses (pose keys armL/armR + handL/handR). Same values for every character, so gestures match.
+ARM_POSES = {
+    "jos":       dict(arm=(8, 10), hand="open"),          # relaxed, hanging
+    "salut":     dict(arm=(150, 40), hand="wave"),        # big wave hello (forearm up)
+    "arată":     dict(arm=(95, 20), hand="point"),        # pointing to the side
+    "arată_sus": dict(arm=(150, 40), hand="point"),       # pointing up
+    "șold":      dict(arm=(45, 92, -0.15), hand="fist"),  # hand on hip
+    "explică":   dict(arm=(60, 90), hand="open"),         # explaining gesture, hand in front
+    "ține":      dict(arm=(14, 118), hand="hold"),        # holding something in front of the chest
+    "ține2":     dict(arm=(40, 110), hand="hold"),        # holding with both hands (use on both arms)
+    "sus":       dict(arm=(140, 40), hand="open"),        # arms raised (use on both arms)
+    "gândește":  dict(arm=(22, 150), hand="point"),       # finger toward the chin
+    "pe_cap":    dict(arm=(150, 80), hand="open"),        # hand on top of the head (cap, hairnet)
+    "soare":     dict(arm=(150, 100), hand="open"),       # shading the eyes from the sun
+}
+
+
+def arms(L=None, R=None, **kw):
+    """Pose kwargs from named arm poses: arms(R="salut", L="jos") -> dict(armR=..., handR=..., ...)."""
+    out = {}
+    for side, name in (("L", L), ("R", R)):
+        if name:
+            p = ARM_POSES[name]
+            out["arm" + side] = p["arm"]
+            out["hand" + side] = p["hand"]
+    out.update(kw)
+    return out
 
 
 def az_x(az_deg, turn, R):
@@ -103,39 +135,37 @@ class Puppet:
         S = self.skeleton(P)
         back = abs(P.turn) > 1.5
         t = 0.0 if back else P.turn
-        if back:
-            t = 0.0
         # ground shadow
         canvas.drawOval(skia.Rect(-70 if not self.adult else -90, -10, 70 if not self.adult else 90, 10),
                         blurred("#2b160c", 6, 70))
         # limb placement on the body cylinder
         sgn = -1 if back else 1
-        armL_x, armL_c = az_x(-90 * sgn, t, S["shR"])
-        armR_x, armR_c = az_x(90 * sgn, t, S["shR"])
         legL_x, legL_c = az_x(-90 * sgn, t, S["hipR"])
         legR_x, legR_c = az_x(90 * sgn, t, S["hipR"])
-        # depth fudge: in near-front views arms are beside the body; keep both visible
-        arms = [("L", armL_x, armL_c, P.armL, P.handL), ("R", armR_x, armR_c, P.armR, P.handR)]
         legs = [("L", legL_x, legL_c, P.legL), ("R", legR_x, legR_c, P.legR)]
-        arms.sort(key=lambda a: a[2])
         legs.sort(key=lambda l: l[2])
-        def in_front(a):
-            ang = a[3]
-            return ang[1] > 45 or ang[0] > 65
-        far_arms = [a for a in arms if a[2] < -0.35 or not in_front(a)]
-        near_arms = [a for a in arms if a[2] >= -0.35 and in_front(a)]
-        if back:
-            far_arms, near_arms = [], arms
+        # arms: 3D joint positions projected for this view; behind the body or in front of it
+        arms = [(self.arm_geometry(S, P, "L"), P.handL), (self.arm_geometry(S, P, "R"), P.handR)]
+        arms.sort(key=lambda a: a[0]["depth"])
+        far_arms = [a for a in arms if not a[0]["front"]]
+        near_arms = [a for a in arms if a[0]["front"]]
+        # a raised arm whose hand stays beside the head goes behind the head (not across the cheek);
+        # a hand that reaches over the head or the face (cap, shading the eyes) stays in front
+        head_rx = 44 if self.adult else 50
+        beside = [a for a in near_arms if not back and a[0]["raised"] and abs(a[0]["hand"][0]) > head_rx * 0.8]
+        near_arms = [a for a in near_arms if a not in beside]
         self.draw_back_hair(canvas, S, P, t, back)
-        for a in far_arms:
-            self.draw_arm(canvas, S, P, t, *a, far=True)
+        for g, hand in far_arms:
+            self.draw_arm(canvas, g, hand, far=True)
         for l in legs:
             self.draw_leg(canvas, S, P, t, *l)
         self.draw_torso(canvas, S, P, t, back)
         self.draw_neck(canvas, S, P, t)
         if back:
-            for a in near_arms:
-                self.draw_arm(canvas, S, P, t, *a, far=False)
+            for g, hand in near_arms:
+                self.draw_arm(canvas, g, hand, far=False)
+        for g, hand in beside:
+            self.draw_arm(canvas, g, hand, far=False)
         canvas.save()
         ht = t if P.head_turn is None else P.head_turn
         canvas.translate(0, S["head_cy"])
@@ -145,26 +175,21 @@ class Puppet:
         canvas.restore()
         self.draw_accessory_over(canvas, S, P, t, back)
         if not back:
-            for a in near_arms:
-                self.draw_arm(canvas, S, P, t, *a, far=False)
+            for g, hand in near_arms:
+                self.draw_arm(canvas, g, hand, far=False)
         canvas.restore()
 
     def hand_pos(self, x, y, scale, pose, side="R", flip=False):
-        """screen position of a hand for holding props."""
+        """screen position of a hand for holding props (same arm geometry as the drawing)."""
         P = pose if isinstance(pose, Pose) else Pose(**(pose or {}))
-        S = self.skeleton(P)
-        back = abs(P.turn) > 1.5
-        t = 0.0 if back else P.turn
-        az = (-90 if side == "L" else 90) * (-1 if back else 1)
-        sx, _ = az_x(az, t, S["shR"])
-        x0 = sx * (0.92 if abs(t) < 0.3 else 1.0)
-        a, e = P.armL if side == "L" else P.armR
-        _, (hx, hy), _ = self.limb_points(x0, S["sh_y"] + 10, side, a, e, S["up"], S["fo"])
+        g = self.arm_geometry(self.skeleton(P), P, side)
+        hx, hy = g["hand"]
         r = 14.5 if not self.adult else 16
         return x + (-hx if flip else hx) * scale, y + (hy + r * 0.5) * scale
 
     # ------------------------------------------------------------ limbs
     def limb_points(self, x0, y0, side, a, e, l1, l2):
+        """2D chain in the body's frontal plane (front view). Kept for legs; arms use arm_geometry."""
         s = -1 if side == "L" else 1
         a1 = a * D2R
         ex, ey = x0 + s * math.sin(a1) * l1, y0 + math.cos(a1) * l1
@@ -172,11 +197,85 @@ class Puppet:
         hx, hy = ex + s * math.sin(a2) * l2, ey + math.cos(a2) * l2
         return (ex, ey), (hx, hy), a2
 
-    def draw_arm(self, canvas, S, P, t, side, sx, depth, ang, hand, far=False):
-        a, e = ang
-        y0 = S["sh_y"] + 10
-        x0 = sx * (0.92 if abs(t) < 0.3 else 1.0)
-        (ex, ey), (hx, hy), a2 = self.limb_points(x0, y0, side, a, e, S["up"], S["fo"])
+    @staticmethod
+    def elbow_dir(a):
+        """Which way the elbow bends, -1..+1, from the shoulder angle a (degrees; 0 = arm down, 90 = out
+        to the side, 180 = straight up).
+
+        A real elbow folds the forearm toward the body's midline. With the arm lowered that means the
+        forearm swings inward across the front of the body (forearm angle a - e). With the arm raised
+        above the shoulder the same fold carries the hand up and over toward the head (a + e): waving,
+        pointing up, cheering, a hand on the head. The old rig always used a - e, so every raised arm
+        folded outward and down (a reversed elbow). The change of side is smoothed between 75 and 105
+        degrees, where the forearm passes through straight, so animated arms never pop."""
+        f = min(1.0, max(0.0, (a - 75.0) / 30.0))
+        return 2 * f * f * (3 - 2 * f) - 1
+
+    def arm_geometry(self, S, P, side):
+        """Shoulder, elbow and hand of one arm for the pose's view.
+
+        The arm is built in body space (x to the body's side, y down, z toward the body's front) and turned
+        with the body (turn: 0 front, +-0.5 three-quarter, back view = 180 deg), so in 3/4 views the far
+        arm really sits on the far side and goes behind the torso, and a bent forearm comes forward."""
+        back = abs(P.turn) > 1.5
+        t = 0.0 if back else P.turn
+        th = math.pi if back else t * 90 * D2R
+        s = -1 if side == "L" else 1
+        arm = P.armL if side == "L" else P.armR
+        a, e = arm[0], arm[1]
+        fwd_over = arm[2] if len(arm) > 2 and arm[2] is not None else None
+        up, fo = S["up"], S["fo"]
+        r_up = 15 if not self.adult else 17
+        # shoulder joint; it rises a little (and tucks in) as the arm goes above the shoulder line
+        rise = min(1.0, max(0.0, (a - 80.0) / 80.0))
+        bx, by, bz = s * (S["shR"] * 0.92 - 3 * rise), S["sh_y"] + 10 - 8 * rise, 0.0
+        # upper arm in the frontal plane
+        ex, ey, ez = bx + s * math.sin(a * D2R) * up, by + math.cos(a * D2R) * up, 0.0
+        # forearm: in-plane fold toward the midline (see elbow_dir) + forward component of the bend
+        k = self.elbow_dir(a)
+        a2 = (a + k * e) * D2R
+        fwd = (0.18 + 0.57 * (1 - k) / 2) * math.sin(min(180.0, abs(e)) * D2R)
+        if fwd_over is not None:    # e.g. hands on hips: the bent forearm goes back to the hip, not forward
+            fwd = fwd_over
+        hx, hy, hz = ex + s * math.sin(a2) * fo, ey + math.cos(a2) * fo, fo * fwd
+        # turn the body: rotate about the vertical axis
+        cs, sn = math.cos(th), math.sin(th)
+
+        def rot(x, z):
+            return x * cs + z * sn, z * cs - x * sn
+        bx2, bz2 = rot(bx, bz)
+        ex2, ez2 = rot(ex, ez)
+        hx2, hz2 = rot(hx, hz)
+        if bz2 < 0 and not back:
+            # far shoulder in 3/4: cheat it out to the torso's silhouette so a raised far arm clears the head
+            d = S["shR"] * 0.92 * (1 if bx2 >= 0 else -1) - bx2
+            w_ = min(1.0, -bz2 / (S["shR"] * 0.5))
+            bx2 += d * w_; ex2 += d * w_ * 0.8; hx2 += d * w_ * 0.6
+        # 2D direction of the forearm for the hand drawing (fall back to the whole arm when foreshortened)
+        dx, dy = hx2 - ex2, hy - ey
+        if math.hypot(dx, dy) < fo * 0.35:
+            dx, dy = dx + (ex2 - bx2) * 0.5, dy + (ey - by) * 0.5
+        ang = math.atan2(s * dx, dy)    # draw_hand convention: (s*sin(ang), cos(ang)) along the forearm
+        depth = bz2 / S["shR"]
+        hand_fwd = hz2 / fo
+        if back:
+            front = (a > 65 or e > 45) and hand_fwd > -0.3
+        elif depth < -0.3:     # far side: only a hand reaching well forward comes over the body
+            front = hand_fwd > 0.45
+        elif depth > 0.3:      # near side in 3/4: always in front of the torso
+            front = True
+        else:                  # front view: hanging arms tuck behind the torso edge
+            front = a > 65 or hand_fwd > 0.3
+        return dict(side=side, shoulder=(bx2, by), elbow=(ex2, ey), hand=(hx2, hy), ang=ang, depth=depth,
+                    front=front, r_up=r_up, raised=a > 105 and hy < by)
+
+    def draw_arm(self, canvas, g, hand, far=False):
+        side = g["side"]
+        x0, y0 = g["shoulder"]
+        ex, ey = g["elbow"]
+        hx, hy = g["hand"]
+        a2 = g["ang"]
+        depth = g["depth"]
         r_up = 15 if not self.adult else 17
         r_lo = 13 if not self.adult else 14.5
         dim = 0.12 if (far and depth < -0.35) else 0.0
@@ -194,7 +293,8 @@ class Puppet:
                 # cloth fold at the elbow
                 canvas.drawArc(skia.Rect(ex - r_lo, ey - r_lo, ex + r_lo, ey + r_lo), 200, 60, False,
                                stroke(darker(sleeve, 0.3 + dim), 1.8))
-                self.cuff(canvas, fx, fy, a2, r_lo + 3, darker(sleeve, dim))
+                # cuff gets the forearm's screen direction (sin, cos) = (dx, dy), whichever side the arm is on
+                self.cuff(canvas, fx, fy, math.atan2(hx - ex, hy - ey), r_lo + 3, darker(sleeve, dim))
             else:
                 fx, fy = x0 + (ex - x0) * sleeve_len, y0 + (ey - y0) * sleeve_len
                 sl = capsule(x0 - (6 if side == "R" else -6), y0 - 6, fx, fy, r_up + 3, r_up + 6)

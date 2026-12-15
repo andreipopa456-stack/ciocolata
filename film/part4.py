@@ -219,7 +219,7 @@ QUESTIONS = [
 def sh_s19_turn(c, ctx, t):
     cam = cam_lerp({"x": -40, "zoom": 1.25}, {"x": -20, "zoom": 1.45, "y": -60}, eramp(t, 0, 3))
     tr = Track([(ctx.at(103), dict(armR=(70, 20), handR="point", look=(0, 0), turn=0.0, smile=1.0, brows=0.8)),
-                (ctx.at(103, "Să"), dict(armR=(110, 120), handR="open", armL=(110, 120), handL="open", smile=1.0))])
+                (ctx.at(103, "Să"), dict(armR=(100, 30), handR="open", armL=(100, 30), handL="open", smile=1.0))])
 
     def fig(cv):
         p = act(ctx, "Andrei", base=dict(turn=0.0), track=tr)
@@ -355,7 +355,7 @@ def sh_s19_share(c, ctx, t):
             hx, hy = kid.hand_pos(xs[k], G + 30, 1.0, p, "R" if side < 0 else "L")
             chocolate_bar(c, hx, hy - 6, 50, 40, kind="milk", wrapper=False)
     tr = Track([(ctx.at(109), dict(armR=(80, 120), handR="hold", armL=(80, 120), handL="hold", smile=1.0, brows=0.8)),
-                (split, dict(armR=(110, 90), armL=(110, 90))),
+                (split, dict(armR=(70, 60), armL=(70, 60))),
                 (ctx.at(109, "Ciocolata"), dict(armR=(70, 30), handR="point", armL=(10, 14), handL="open", brows=0.6)),
                 (ctx.at(109, "spălăm") - 0.2, dict(armR=(40, 150), handR="fist", armL=(10, 14))),
                 (ctx.at(109, "nu", occ=1) - 0.2, dict(armR=(100, 60), handR="open", armL=(100, 60), handL="open"))])
