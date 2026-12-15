@@ -382,6 +382,14 @@ def sh_s6_open(c, ctx, t):
 def sh_s6_count(c, ctx, t):
     """20–60 beans in one pod; beans are the treasure: chocolate is made from them."""
     paper_bg(c, "#f4ead6", "#e2cca6")
+    pk = eramp(ctx.T, ctx.at(48) - 0.5, 0.5)
+    if pk > 0:
+        c.save()
+        c.translate(200, 520)
+        c.scale(0.6 + 0.4 * ease_out_back(pk), 0.6 + 0.4 * ease_out_back(pk))
+        cocoa_pod(c, 0, -170, 300, angle=0, color="yellow", lw=3)
+        c.restore()
+        label_pill(c, "1 fruct", 200, 860, 50, appear=pk, bg="#fff3c4")
     k = eramp(ctx.T, ctx.at(48, "douăzeci") - 0.2, 2.0)
     n = int(20 + 40 * eramp(ctx.T, ctx.at(48, "șaizeci") - 0.3, 0.9)) if ctx.T > ctx.at(48, "șaizeci") - 0.3 else int(20 * k)
     for i in range(60):
@@ -565,6 +573,7 @@ def sh_s7_kids(c, ctx, t):
                 check_mark(c, 140, -100, 40, k)
             draw_text(c, lab, 0, 140, 40, "#5a3320", weight=800)
             c.restore()
+    label_pill(c, "Știai?", 960, 420, 84, appear=ctx.ap(52) * (1 - ctx.ap(52, "copiii", 0.4)), bg="#ffe7c4")
     label_pill(c, "Copiii:", 1060, 70, 50, appear=ctx.ap(52, "copiii"), bg="#fff3c4")
     bar(c, ctx, 0, -10, appear=0.0)
 
@@ -850,7 +859,7 @@ def sh_s9_sacks(c, ctx, t):
     pp = act(ctx, "Pedro", base=dict(turn=0.4, smile=0.8, armR=(60, 100), handR="hold", armL=(60, 100), handL="hold"))
     PEDRO.draw(c, 720, 1070, 0.95, pp)
     c.restore()
-    label_pill(c, "saci mari de iută", 560, 640, 50, appear=sk, pointer=(520, 860))
+    label_pill(c, "saci mari de iută", 500, 600, 50, appear=sk, pointer=(505, 930))
     label_pill(c, "loc uscat", 1300, 280, 52, appear=ctx.ap(62, "uscat"), bg="#fff3c4")
     label_pill(c, "Gata de drum!", 960, 160, 64, appear=ctx.ap(62, "gata"), bg="#ffe7c4")
     bar(c, ctx, 2, -10)
@@ -991,7 +1000,7 @@ def sh_s10_route(c, ctx, t):
     label_pill(c, "Canalul Panama", px - 220, py - 70, 40, appear=clamp01((f - 0.18) * 8), pointer=(px, py))
     label_pill(c, "Oceanul Atlantic", *map_pt(-42, 28, cam), 46, appear=max(ctx.ap(66, "Atlantic"), clamp01((f - 0.45) * 6)),
                bg="#e3f0ff", border="#4a7ab0")
-    label_pill(c, "Europa", *map_pt(10, 52, cam), 48, appear=ctx.ap(66, "Europa"))
+    label_pill(c, "Europa", *map_pt(10, 52, cam), 48, appear=ctx.ap(66, "Europa") * (1 - ramp(t, dur - 1.9, 0.4)))
     bx, by = map_pt(*CITIES["Antwerpen"], cam)
     pin(c, bx, by, ramp(t, dur - 1.6, 0.4), col="#2f8a4a")
     label_pill(c, "Belgia", bx + 10, by - 90, 44, appear=ramp(t, dur - 1.5, 0.4))
