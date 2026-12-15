@@ -1,0 +1,60 @@
+Călătorie în lumea ciocolatei — surse și credite
+=================================================
+
+Film educativ animat pentru clasa a II-a. Durata: 19:12.74 (1920×1080, 24 fps).
+
+1. VOCEA
+   - audio/ElevenLabs_Untitled_project.mp3 (furnizat în proiect), folosit nemodificat.
+     În film s-au adăugat doar pauze de imagine (intro, hărți, cele 5 pauze de gândire
+     după întrebări, final). Vocea în sine nu este tăiată, accelerată sau procesată.
+
+2. FAPTE ȘI CONȚINUT
+   - facts.md și script/scenariu.txt (din proiect). Pe ecran apar doar informații din
+     aceste fișiere; nu apar cifre de producție sau clasamente.
+   - Surse de verificare indicate în facts.md:
+     * Wikipedia: Theobroma cacao, Cocoa bean, Chocolate, Ghana, Accra, Tetteh Quarshie,
+       Kente cloth, Ecuador, Quito, Chimborazo, Galápagos Islands, Belgium, Praline,
+       Flag of Ghana, Flag of Ecuador, Flag of Belgium, Flag of Romania.
+     * Zarrillo et al., 2018, Nature Ecology & Evolution — cea mai veche folosire a
+       cacaoei, în Ecuador (Mayo-Chinchipe), acum aproximativ 5.300 de ani.
+     * ICCO (International Cocoa Organization) și FAO — doar pentru context.
+   - Ruta navei pe hartă: Guayaquil (Pacific) → Canalul Panama → Marea Caraibilor →
+     Atlantic → Anvers (Belgia), conform facts.md.
+
+3. IMAGINI ȘI ANIMAȚIE
+   - Toate personajele, decorurile, recuzita, infograficele și animația sunt desenate
+     în cod (Python + skia-python), creație originală pentru acest film.
+     Nu se folosesc mărci, logo-uri sau personaje protejate.
+   - Referințe foto folosite doar ca model pentru desen: folderul refferences/
+     (vezi refferences/sources_used.txt).
+   - Hărți: Natural Earth (naturalearthdata.com), domeniu public
+     (ne_110m_land, ne_110m_admin_0_countries, ne_50m_admin_0_countries).
+   - Steaguri: România, Ghana, Ecuador (stema redesenată după referința din
+     refferences/maps-flags), Belgia — desenate în cod.
+   - Fonturi: Baloo 2 și Nunito — SIL Open Font License 1.1 (google/fonts),
+     licențele în assets/fonts/.
+
+4. SUNETE ȘI AMBIANȚĂ
+   - Toate efectele sonore și ambianțele (vânt, zăpadă, cameră, pădure tropicală,
+     păsări, ploaie, port, camion, fabrică: apă, tobe de prăjire, moară, presă,
+     valțuri, ciocolată care curge, malaxoare, bandă, tunel de răcire, forme,
+     hârtie de ambalaj, cutii; „ding”-ul de la întrebări etc.) sunt sintetizate în cod
+     (numpy/scipy, film/sound.py). Nu s-au folosit înregistrări externe.
+
+5. MUZICĂ
+   - Toată muzica este compusă și sintetizată în cod (film/music.py): tema caldă
+     (România / final), tema de explorare, tema africană, tema andină, tema
+     „curioasă și ritmată” a fabricii, muzica blândă din pauzele de gândire.
+     Nu s-a folosit muzică externă.
+
+6. UNELTE
+   - skia-python (desen), numpy / scipy / soundfile (sunet), FFmpeg (codare video),
+     faster-whisper large-v3 (transcriere și aliniere cuvânt cu cuvânt),
+     Rhubarb Lip Sync 1.14 (forme de gură pentru sincronizarea buzelor).
+
+7. PISTE AUDIO LIVRATE
+   - audio_voice.wav   — vocea (cu pauzele filmului)
+   - audio_effects.wav — ambianță + efecte
+   - audio_music.wav   — muzică
+   Muzica și ambianța stau cu aproximativ 21–23 dB sub voce, cu atenuare automată
+   cât timp se vorbește și urcă ușor în pauze.

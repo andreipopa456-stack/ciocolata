@@ -450,7 +450,7 @@ def sh_s14_recipe(c, ctx, t):
     cam = {"x": 0, "zoom": 1.0}
     hall(c, ctx, cam)
     c.drawRect(skia.Rect(0, 0, W, H), fill("#f4ead6", 150))
-    if card(c, W / 2, 560, 1600, 760, appear=ctx.ap(79, "rețetă", 0.5) if True else 1):
+    if card(c, W / 2, 560, 1600, 760, appear=ramp(ctx.T, ctx.at(79) + 0.1, 0.5)):
         draw_text(c, "Rețeta", 0, -290, 70, "#6b2a14", weight=800)
         items = [("masă", "masă de cacao", lambda x, y: cocoa_mass_bowl(c, x, y, 1.1, ctx.T)),
                  ("unt", "unt de cacao", lambda x, y: butter_block(c, x, y, 1.1)),
@@ -827,7 +827,7 @@ def sh_s18_pack(c, ctx, t):
             kk = ctx.ap(98, "magazine", 0.5, delay=0.2 * i)
             if kk > 0:
                 shop(c, 300 + i * 440, 900, 0.85 * ease_out_back(min(1, kk)), awning=aw)
-        truck(c, 300 + ramp(ctx.T, ctx.at(98, "magazine"), 3.0) * 1400, 1040, 0.8, ctx.T, cargo=4, moving=1.0)
+        truck(c, 300 + ramp(ctx.T, ctx.at(98, "magazine"), 3.0) * 1400, 1040, 0.8, ctx.T, cargo=8, moving=1.0, boxes=True)
         label_pill(c, "spre magazine din multe țări", W / 2, 200, 52, appear=ctx.ap(98, "magazine", delay=0.3), bg="#ffe7c4")
     bar(c, ctx, 13, ctx.at(98) - 0.2)
     scene_title(c, t, "18. Ambalarea", t0=0.3, dur=2.6)

@@ -129,7 +129,7 @@ def jute_sack(canvas, x, ground, s=1.0, tilt=0.0, label=None, tied=True):
     canvas.restore()
 
 
-def truck(canvas, x, ground, s=1.0, t=0.0, facing=1, cargo=0, col="#2f7a8a", moving=0.0):
+def truck(canvas, x, ground, s=1.0, t=0.0, facing=1, cargo=0, col="#2f7a8a", moving=0.0, boxes=False):
     """small cargo truck with an open bed of sacks (no logos)."""
     canvas.save(); canvas.translate(x, ground + math.sin(t * 18) * 1.5 * moving); canvas.scale(facing * s, s)
     bed = rrect(-260, -170, 300, 120, 10)
@@ -139,7 +139,12 @@ def truck(canvas, x, ground, s=1.0, t=0.0, facing=1, cargo=0, col="#2f7a8a", mov
     # sacks on the bed
     for i in range(min(cargo, 8)):
         row, col_ = divmod(i, 4)
-        jute_sack(canvas, -215 + col_ * 70, -164 - row * 58, 0.42, tilt=(i % 3 - 1) * 6)
+        if boxes:   # cardboard boxes of chocolate bars
+            bx, by = -250 + col_ * 70, -170 - row * 56
+            cel(canvas, rrect(bx, by - 54, 64, 54, 4), "#c99a5e", lw=2.4, sdist=4)
+            canvas.drawLine(bx + 32, by - 54, bx + 32, by - 30, stroke("#e8d2a8", 6))
+        else:
+            jute_sack(canvas, -215 + col_ * 70, -164 - row * 58, 0.42, tilt=(i % 3 - 1) * 6)
     cab = catmull([(50, -50), (50, -210), (150, -210), (200, -130), (210, -50)], tension=0.15)
     cel(canvas, cab, col, lw=3, sdist=12)
     canvas.drawPath(catmull([(70, -190), (140, -190), (180, -134), (70, -134)], tension=0.1), fill("#bcd8e8"))

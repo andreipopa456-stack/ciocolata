@@ -440,4 +440,80 @@ def part3(c):
     return dict(amb=amb, sfx=sfx, music=mus, start=mb1, end=h1)
 
 
-PARTS = {"part1": part1, "part2": part2, "part3": part3}
+def part4(c):
+    """scene 19: home, journal, recap, the five questions (with thinking pauses), sharing, final message, outro."""
+    at = c.at
+    H = c.hold_range
+    amb, sfx, mus = [], [], []
+
+    def S(t, name, db=0.0, seed=1, p=0.0):
+        sfx.append((t, name, db, seed, p))
+
+    h1 = H("map_home")[1]
+    o0, o1 = H("outro")
+    qs = [(104, "q1", at(104, "Pe")), (105, "q2", at(105)), (106, "q3", at(106)), (107, "q4", at(107, "au")),
+          (108, "q5", at(108))]
+    q5_end = H("q5")[1]
+    # ------------------------------------------------ music
+    mus += [(h1 - 2.0, at(102) + 0.5, "romania", -2.0),
+            (at(102) - 1.0, at(103) + 0.5, "explore", -1.0),
+            (at(103) - 1.0, q5_end + 0.8, "gentle", 0.0),
+            (q5_end - 0.5, o1, "finale", 0.0)]
+    # ------------------------------------------------ ambience
+    amb += [(h1 - 0.3, at(102) - 0.2, "room", -8.0),
+            (at(101, "jurnalul") - 0.5, at(102) - 0.2, "wind_soft", -12.0),
+            (q5_end - 0.3, at(110) + 0.3, "room", -8.0),
+            (at(110) - 0.3, o0 + 0.5, "map", -8.0)]
+    # ------------------------------------------------ effects
+    S(h1 + 0.25, "pop", -9, 300)
+    S(at(101, "jurnalul") - 0.4, "unfold", -8, 301)
+    for i, k in enumerate(("Ghana", "Ecuador", "Belgia", "iată")):
+        S(at(101, k) - 0.3, "page", -4, 302 + i)
+    S(at(101, "Africa"), "pop", -11, 306)
+    S(at(101, "America"), "pop", -11, 307)
+    S(at(101, "vaporul"), "horn", -16, 308, 0.3)
+    S(at(101, "România", occ=1) - 0.1, "chime", -9, 309)
+    keys = ["Arborele", "calde", "culese", "scoase", "fermentate", "uscate", "vaporul", "fabrică", "curățate",
+            "prăjite", "măcinate", "amestecate", "turnate", "răcite", "ambalate"]
+    for i, k in enumerate(keys):
+        S(at(102, k), "pop", -11, 310 + i, (i % 8 - 3.5) / 5)
+    S(at(102, "ambalate") + 0.6, "chime", -9, 326)
+    S(at(103, "rândul"), "chime", -8, 327)
+    for i, (ln, hk, q0) in enumerate(qs):
+        S(q0 - 0.45, "ding", -6, 330 + i)
+        h0 = H(hk)[0]
+        S(h0 + 0.3, "tick", -18, 340 + i)
+    S(at(109, "adus"), "rustle", -8, 350)
+    S(at(109, "împărțim") - 0.1, "snap", -4, 351)
+    S(at(109, "bucățică") + 0.2, "snap", -8, 352, -0.4)
+    S(at(109, "bucățică") + 0.6, "snap", -9, 353, 0.4)
+    for i, k in enumerate(("zahăr", "măsură", "spălăm", "aruncăm")):
+        S(at(109, k), "pop", -10, 354 + i, (i - 1.5) / 3)
+    S(at(109, "munca"), "chime", -9, 358)
+    S(at(110) - 0.1, "whoosh_long", -9, 360)
+    S(at(110, "oameni"), "pop", -11, 361)
+    S(at(110, "Acum") - 0.1, "whoosh", -10, 362)
+    for i, k in enumerate(("natură", "muncă", "pricepere", "prietenie")):
+        S(at(110, k, occ=1 if k == "natură" else 0), "chime", -9, 363 + i)
+    S(o0 + 0.4, "whoosh", -10, 368)
+    for i in range(5):
+        S(o0 + 0.6 + i * 0.2, "pop", -12, 370 + i, (i - 2) / 3)
+    S(o0 + 2.0, "ding", -8, 376)
+    return dict(amb=amb, sfx=sfx, music=mus, start=h1, end=o1)
+
+
+PARTS = {"part1": part1, "part2": part2, "part3": part3, "part4": part4}
+
+
+def full(c):
+    """the whole film: all part sheets merged on the absolute film timeline."""
+    out = dict(amb=[], sfx=[], music=[], start=0.0, end=None)
+    for name in ("part1", "part2", "part3", "part4"):
+        sh = PARTS[name](c)
+        for k in ("amb", "sfx", "music"):
+            out[k] += sh[k]
+        out["end"] = sh["end"]
+    return out
+
+
+PARTS["full"] = full

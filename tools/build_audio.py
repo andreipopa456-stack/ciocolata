@@ -115,7 +115,7 @@ def place(bus, x, t, gain=1.0, fi=0.0, fo=0.0):
 
 def build(part, film_end=None, film_start=0.0):
     c0 = Ctx(0)
-    sheet = cues.PARTS[part](c0) if part != "full" else None
+    sheet = cues.PARTS[part](c0)
     end = film_end or sheet["end"]
     film_start = sheet.get("start", film_start)
     v = load_voice()
@@ -124,7 +124,8 @@ def build(part, film_end=None, film_start=0.0):
     env, _ = duck_env(voice)
     V = speech_level(v)
     print(f"speech level {V:.1f} dBFS")
-    n = N(end)
+    n = min(N(end), len(voice))
+    voice, env = voice[:n], env[:n]
     fx = np.zeros((2, n), np.float32)
     mu = np.zeros((2, n), np.float32)
     # music
@@ -188,6 +189,8 @@ def main():
     paths = {}
     for name, x in (("voice", vo), ("effects", fx), ("music", mu), ("mix", mix)):
         p = os.path.join(d, f"{a.part}_audio_{name}.wav")
+        if a.part == "full" and name != "mix":
+            p = os.path.join(OUT, f"audio_{name}.wav")       # final deliverable stems
         sf.write(p, x.T, SR, subtype="PCM_24")
         paths[name] = p
     if a.mux:
