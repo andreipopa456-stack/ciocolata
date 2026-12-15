@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from film.director import render_frame, render_range, Ctx, FPS
 from film.gfx import save, ROOT
 
-PARTS = {"part1": ("film.part1", "build")}
+PARTS = {"part1": ("film.part1", "build"), "part2": ("film.part2", "build")}
 
 
 def get_build(part):

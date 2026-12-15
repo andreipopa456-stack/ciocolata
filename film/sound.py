@@ -386,6 +386,132 @@ def sfx_creak(d=1.2, seed=22):
     return fade(norm_rms(y * np.sin(np.pi * t / d)), 0.05, 0.1)
 
 
+# ---------------------------------------------------------------- part II effects (plantation → port)
+def sfx_chop(seed=200):
+    """machete cutting a pod stalk: swish + woody thunk + crack."""
+    n = N(0.6)
+    t = tvec(n)
+    sw = sfx_whoosh(0.25, seed, 600, 3000, 1500)[:N(0.25)] * 0.5
+    y = np.zeros(n, np.float32)
+    y[:len(sw)] += sw
+    o = N(0.2)
+    tt = t[:n - o]
+    thunk = (np.sin(2 * np.pi * 240 * tt) + 0.6 * np.sin(2 * np.pi * 410 * tt)) * np.exp(-tt * 30)
+    crack = hp(white(0.4, seed + 1), 1800)[:len(tt)] * np.exp(-tt * 70)
+    y[o:] += thunk * 1.2 + crack
+    return norm_rms(y)
+
+
+def sfx_squelch(seed=210, d=0.5):
+    """wet pulp scooped from a pod."""
+    y = lp(colored(d, -2, seed), 1600) * smooth_lfo(d, 14, seed, 0.9)
+    r = rng(seed)
+    for _ in range(6):
+        o = r.integers(0, N(d) - N(0.05))
+        tt = tvec(N(0.05))
+        y[o:o + len(tt)] += np.sin(2 * np.pi * r.uniform(200, 500) * (1 + 3 * tt) * tt) * np.exp(-tt * 60)
+    return fade(norm_rms(y), 0.02, 0.1)
+
+
+def sfx_leaves(seed=220, d=1.2):
+    """big banana leaves rustling / being laid down."""
+    x = bp(colored(d, -2, seed), 500, 4500)
+    y = x * smooth_lfo(d, 9, seed + 1, 0.9) + 0.5 * sfx_rustle(d, seed + 2, 25)[:N(d)]
+    return fade(norm_rms(lp(y, 5000)), 0.05, 0.25)
+
+
+def sfx_rake(seed=230, d=2.6):
+    """wooden rake turning beans on a drying table: gritty strokes."""
+    t = tvec(N(d))
+    strokes = np.clip(np.sin(2 * np.pi * 0.95 * t), 0, 1) ** 0.7
+    grit = sfx_beans(d, seed) * 0.6 + bp(white(d, seed + 1), 900, 5000) * 0.4
+    return fade(norm_rms(grit[:len(t)] * strokes), 0.05, 0.2)
+
+
+def sfx_sack(seed=240):
+    """jute sack of beans dropped on the ground."""
+    n = N(0.5)
+    t = tvec(n)
+    thud = np.sin(2 * np.pi * np.cumsum(70 * (1 + 0.6 * np.exp(-t * 30))) / SR) * np.exp(-t * 16)
+    grain = sfx_beans(0.5, seed)[:n] * np.exp(-t * 8) * 0.35
+    cloth = bp(white(0.5, seed + 1), 300, 2500) * np.exp(-t * 40) * 0.6
+    return norm_rms((thud * 1.4 + grain + cloth).astype(np.float32))
+
+
+def sfx_truck(seed=250, d=6.0, start=1.0):
+    """small diesel truck: starter, idle, then pulls away (fading)."""
+    t = tvec(N(d))
+    rpm = np.where(t < start, 0.0, 22 + 18 * np.clip((t - start - 0.8) / 2.5, 0, 1))
+    ph = np.cumsum(rpm) / SR
+    eng = (np.sin(2 * np.pi * ph) + 0.6 * np.sin(4 * np.pi * ph) + 0.4 * np.sign(np.sin(2 * np.pi * ph * 0.5)) * 0.3)
+    eng = lp(eng.astype(np.float32) + 0.5 * lp(colored(d, -3, seed), 300) * (rpm > 0), 900)
+    crank = np.zeros_like(eng)
+    cs = tvec(N(start))
+    crank[:len(cs)] = bp(white(start, seed + 1), 200, 1200) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 9 * cs))) * 0.6
+    env = np.clip(1.2 - np.clip((t - start - 2.5) / (d - start - 2.5), 0, 1), 0, 1)
+    return fade(norm_rms((eng * env + crank).astype(np.float32)), 0.05, 0.5)
+
+
+def sfx_crane(seed=260, d=3.0):
+    """crane winch motor whine with chain clanks."""
+    t = tvec(N(d))
+    f = 180 + 60 * np.clip(t / 0.6, 0, 1) - 60 * np.clip((t - d + 0.6) / 0.6, 0, 1)
+    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(f * 3.01) / SR)
+    y = lp(whine.astype(np.float32), 1500) * 0.6 + 0.3 * lp(colored(d, -3, seed), 500)
+    r = rng(seed)
+    for k in range(int(d * 4)):
+        o = N(r.uniform(0, d - 0.1))
+        y[o:o + N(0.18)] += sfx_knock(seed + k, f=r.uniform(900, 1400))[:N(0.18)][:len(y) - o] * 0.25
+    return fade(norm_rms(y), 0.2, 0.4)
+
+
+def sfx_horn(seed=270, d=2.4):
+    """big ship horn: low two-tone blast with room."""
+    t = tvec(N(d))
+    y = np.zeros_like(t)
+    for f, a in ((92.5, 1.0), (138.6, 0.7)):
+        for h, ha in ((1, 1.0), (2, 0.5), (3, 0.3), (4, 0.15)):
+            y += a * ha * np.sin(2 * np.pi * f * h * t + 0.3 * np.sin(2 * np.pi * 4 * t))
+    e = np.clip(t / 0.15, 0, 1) * np.clip((d - t) / 0.5, 0, 1)
+    y = lp((y * e).astype(np.float32), 1200)
+    return simple_reverb(norm_rms(y), 0.9, 0.35)
+
+
+def sfx_thunder(seed=280, d=3.5):
+    t = tvec(N(d))
+    y = lp(colored(d, -6, seed), 250) * np.exp(-t * 1.2) * np.clip(t / 0.08, 0, 1)
+    y += lp(sfx_rustle(d, seed + 1, 8), 600) * np.exp(-t * 2) * 0.3
+    return fade(norm_rms(y), 0.01, 0.6)
+
+
+def sfx_hiss(seed=290, d=2.0):
+    """soft warm steam/fermentation hiss."""
+    y = bp(white(d, seed), 3000, 9000) * smooth_lfo(d, 2, seed, 0.6)
+    return fade(norm_rms(y), 0.4, 0.6)
+
+
+def sfx_bean_pour(seed=300, d=1.8):
+    """wet beans poured into a wooden box."""
+    y = sfx_beans(d, seed) * 0.6 + sfx_squelch(seed + 1, d) * 0.6 + 0.3 * lp(colored(d, -2, seed + 2), 900)
+    return fade(norm_rms(y), 0.05, 0.3)
+
+
+def sfx_clink(seed=310):
+    """coins clinking."""
+    r = rng(seed)
+    y = np.zeros(N(0.8), np.float32)
+    for k in range(4):
+        o = N(k * 0.09 + r.uniform(0, 0.03))
+        y[o:o + N(0.5)] += mallet(r.uniform(2500, 3600), 0.5)[:N(0.8) - o] if False else bell_tone(r.uniform(2600, 3500), 0.5)[:len(y) - o]
+    return norm_rms(y)
+
+
+def bell_tone(f, d):
+    t = tvec(N(d))
+    y = np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 2.7 * t)
+    return (y * np.exp(-t * 9) * np.minimum(1, t / 0.001)).astype(np.float32)
+
+
 # ---------------------------------------------------------------- animal / voice-like sounds
 def voice_syllable(f0, d, formants, seed=0, breath=0.08):
     """a tiny unintelligible voiced syllable (for crowds, kids, monkeys): glottal saw + formant resonators."""
@@ -667,6 +793,13 @@ def amb(name, d):
             "playground": lambda: amb_playground(L),
             "rainforest": lambda: amb_rainforest(L),
             "warm": lambda: amb_wind(L, seed=111, strength=0.3) + insects(L, 93) * 0.15,
+            "plantation": lambda: amb_birds(L, 146, 0.9) + insects(L, 94) * 0.4 + amb_wind(L, 112, 0.2) +
+                                  amb_rainforest(L, 161, parrots=False) * 0.3,
+            "rain_leaves": lambda: amb_rain(L, 121, heavy=0.9) + amb_wind(L, 113, 0.5),
+            "road": lambda: amb_birds(L, 147, 0.4) + amb_wind(L, 114, 0.4) + amb_traffic(L, 151) * 0.3,
+            "port": lambda: amb_waves(L, 131) * 0.8 + amb_traffic(L, 152) * 0.4 + crowd(L, 34, voices=5) * 0.25 +
+                            amb_wind(L, 115, 0.4),
+            "map": lambda: amb_room(L, 111) + amb_wind(L, 116, 0.2),
         }[name]
         AMB[name] = norm_rms(gen().astype(np.float32), 0.1)
     return loop_to(AMB[name], d, 1.5)
@@ -701,6 +834,18 @@ SFX = {
     "frog": lambda s: frog(s),
     "laugh": lambda s: kids_laugh(s),
     "birds": lambda s: bird_chirp(s, 0),
+    "chop": sfx_chop,
+    "squelch": sfx_squelch,
+    "leaves": sfx_leaves,
+    "rake": sfx_rake,
+    "sack": sfx_sack,
+    "truck": sfx_truck,
+    "crane": sfx_crane,
+    "horn": sfx_horn,
+    "thunder": sfx_thunder,
+    "hiss": sfx_hiss,
+    "bean_pour": sfx_bean_pour,
+    "clink": sfx_clink,
 }
 
 

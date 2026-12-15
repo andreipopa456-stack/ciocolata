@@ -117,8 +117,10 @@ def build(part, film_end=None, film_start=0.0):
     c0 = Ctx(0)
     sheet = cues.PARTS[part](c0) if part != "full" else None
     end = film_end or sheet["end"]
+    film_start = sheet.get("start", film_start)
     v = load_voice()
-    voice = voice_on_film(v, end)
+    voice = voice_on_film(v, end)[N(film_start):]
+    end -= film_start
     env, _ = duck_env(voice)
     V = speech_level(v)
     print(f"speech level {V:.1f} dBFS")
@@ -128,19 +130,19 @@ def build(part, film_end=None, film_start=0.0):
     # music
     for t0, t1, style, rel in sheet["music"]:
         x = music.render(style, t1 - t0)
-        place(mu, x, t0, db(rel), fi=1.5, fo=2.5)
+        place(mu, x, t0 - film_start, db(rel), fi=1.5, fo=2.5)
     # ambience
     am = np.zeros((2, n), np.float32)
     for t0, t1, name, rel in sheet["amb"]:
         x = sound.amb(name, t1 - t0)
-        place(am, x, t0, db(rel), fi=0.6, fo=0.6)
+        place(am, x, t0 - film_start, db(rel), fi=0.6, fo=0.6)
     # effects
     sf_bus = np.zeros((2, n), np.float32)
     for t, name, rel, seed, p in sheet["sfx"]:
         x = sound.sfx(name, seed)
         if x.ndim == 1:
             x = sound.pan(x, p)
-        place(sf_bus, x, t, db(rel))
+        place(sf_bus, x, t - film_start, db(rel))
     # levels (all stems are normalised to −20 dBFS RMS before these gains)
     base = V + 20                                     # dB to bring a −20 dBFS stem to speech level
     mus_under, mus_rise = -21.0, 7.0
