@@ -356,12 +356,75 @@ def style_ecuador(d, seed=3, soft=False):
     return S.out(0.35, 0.7)
 
 
+def style_factory(d, seed=11):
+    """curious and rhythmic: pizzicato ostinato, staccato marimba, clockwork rim ticks, walking bass (D dorian)."""
+    r = rng(seed)
+    S = Score(d, 108)
+    b = S.beat
+    root = 62                                     # D
+    dor = [0, 2, 3, 5, 7, 9, 10]
+    prog = [0, 3, 0, 4, 5, 3, 6, 4]               # i – IV – i – v – VI – IV – VII – v (dorian colours)
+    mot = motif(r, 8, 0.5, 0.6)
+    bar, t = 0, 0.0
+    while t < d:
+        deg = prog[bar % 8]
+        ch = [root - 12 + dor[(deg + 2 * k) % 7] + 12 * ((deg + 2 * k) // 7) for k in range(3)]
+        # pizzicato ostinato in eighths (the "machine")
+        pat = [0, 2, 1, 2, 0, 2, 1, 2]
+        for k, idx in enumerate(pat):
+            S.add(pizz(hz(ch[idx] + 12), 0.4), t + k * b / 2, 0.42 if k % 2 == 0 else 0.3, -0.3, r)
+        # walking bass in quarters
+        for k in range(4):
+            note = ch[0] - 12 + (0, 7, 3, 5)[k]
+            S.add(bass(hz(note), b * 0.9), t + k * b, 0.75, 0.0, r)
+        # clockwork ticks on 16ths, accent on beats
+        for k in range(16):
+            S.add(rim(int(r.integers(1e6))), t + k * b / 4, 0.16 if k % 4 else 0.3, 0.35, r)
+        # curious marimba tune on alternate 2-bar phrases
+        if (bar // 2) % 2 == 1:
+            for bb, dd, off in mot:
+                if (bar % 2 == 0 and bb >= 4) or (bar % 2 == 1 and bb < 4):
+                    continue
+                st = bb - (0 if bar % 2 == 0 else 4)
+                i = 4 + off + deg % 3
+                S.add(marimba(hz(root + 12 + dor[i % 7] + 12 * (i // 7)), 0.6), t + st * b, 0.36, 0.25, r)
+        # glock sparkle at the top of every 8 bars
+        if bar % 8 == 0:
+            S.add(glock(hz(root + 24 + 7)), t, 0.25, 0.4, r)
+        t += 4 * b
+        bar += 1
+    return S.out(0.22, 0.45)
+
+
+def style_gentle(d, seed=21):
+    """soft thinking music for the recap pauses: warm pad + slow kalimba."""
+    r = rng(seed)
+    S = Score(d, 72)
+    b = S.beat
+    root = 60
+    prog = [0, 5, 3, 4]
+    bar, t = 0, 0.0
+    while t < d:
+        deg = prog[bar % 4]
+        ch = chord_notes(root - 12, deg, "major", 3)
+        S.add(pad([hz(n) for n in ch], 4 * b + 1.0, int(r.integers(1e6))), t, 0.3, 0.0, r)
+        for k in range(4):
+            S.add(kalimba(hz(pent_note(root + 12, deg % 3, (k * 2 + bar) % 5)), 1.6), t + k * b, 0.3, 0.2 * (k - 1.5), r)
+        t += 4 * b
+        bar += 1
+    return S.out(0.35, 0.6)
+
+
 STYLES = {
     "romania": lambda d: style_romania(d, 1, "warm"),
     "explore": lambda d: style_romania(d, 5, "explore"),
     "ghana": lambda d: style_ghana(d, 2),
     "ecuador": lambda d: style_ecuador(d, 3),
     "andes_soft": lambda d: style_ecuador(d, 7, soft=True),
+    "factory": lambda d: style_factory(d, 11),
+    "factory_soft": lambda d: style_factory(d, 13),
+    "gentle": lambda d: style_gentle(d, 21),
+    "finale": lambda d: style_romania(d, 31, "warm"),
 }
 
 

@@ -773,6 +773,129 @@ def amb_playground(d=24.0, seed=170):
 AMB = {}
 
 
+# ---------------------------------------------------------------- part III: the chocolate factory
+def amb_factory(d=24.0, seed=180):
+    """clean factory hall: low electric hum (50 Hz + harmonics), ventilation air, soft distant machine rhythm."""
+    t = tvec(N(d))
+    hum = sum(a * np.sin(2 * np.pi * f * t + k) for k, (f, a) in enumerate(((50, 1.0), (100, 0.6), (150, 0.25), (200, 0.12))))
+    air = bp(colored(d, -3, seed), 150, 2500) * 0.9
+    rhythm = lp(colored(d, -2, seed + 1), 600) * (0.6 + 0.4 * np.clip(np.sin(2 * np.pi * 1.6 * t), 0, 1) ** 4)
+    y = 0.18 * hum.astype(np.float32) + air + 0.4 * rhythm
+    return simple_reverb(norm_rms(y), 0.8, 0.2, seed)
+
+
+def sfx_water(seed=320, d=3.0):
+    """tap running into a steel basin."""
+    y = bp(white(d, seed), 700, 6000) * smooth_lfo(d, 20, seed, 0.5) + 0.4 * lp(colored(d, -2, seed + 1), 900)
+    r = rng(seed)
+    for _ in range(int(d * 30)):
+        o = r.integers(0, N(d) - N(0.04))
+        tt = tvec(N(0.04))
+        y[o:o + len(tt)] += np.sin(2 * np.pi * r.uniform(900, 2400) * (1 + 3 * tt) * tt) * np.exp(-tt * 120) * 0.4
+    return fade(norm_rms(y), 0.15, 0.5)
+
+
+def sfx_drum(seed=330, d=4.0):
+    """rotating roaster drum: low rumble + beans tumbling on each turn."""
+    t = tvec(N(d))
+    rum = lp(colored(d, -4, seed), 220) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.35 * t))
+    tumble = sfx_beans(d, seed + 1)[:len(t)] * (0.5 + 0.5 * np.clip(np.sin(2 * np.pi * 0.35 * t), 0, 1))
+    burner = bp(white(d, seed + 2), 400, 2000) * 0.2
+    return fade(norm_rms(rum + 0.6 * tumble + burner), 0.4, 0.6)
+
+
+def sfx_grinder(seed=340, d=4.0):
+    t = tvec(N(d))
+    f = 32 + 4 * np.sin(2 * np.pi * 0.2 * t)
+    ph = np.cumsum(f) / SR
+    motor = np.sin(2 * np.pi * ph) + 0.5 * np.sin(4 * np.pi * ph) + 0.3 * np.sin(2 * np.pi * 7.02 * ph)
+    grit = bp(colored(d, -2, seed), 300, 3000) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t))
+    return fade(norm_rms(lp(motor.astype(np.float32), 1200) * 0.6 + grit * 0.6), 0.4, 0.6)
+
+
+def sfx_press(seed=350, d=3.0):
+    """hydraulic press: rising pump whine, heavy squeeze, hiss release."""
+    t = tvec(N(d))
+    f = 120 + 160 * np.clip(t / (d * 0.7), 0, 1)
+    pump = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5
+    squeeze = lp(colored(d, -5, seed), 180) * np.clip((t - 0.5) / 1.5, 0, 1)
+    hiss = hp(white(d, seed + 1), 3000) * np.clip((t - d * 0.75) / 0.2, 0, 1) * np.exp(-np.clip(t - d * 0.75, 0, None) * 3)
+    return fade(norm_rms(lp(pump.astype(np.float32), 1500) + squeeze + 0.5 * hiss), 0.2, 0.3)
+
+
+def sfx_rollers(seed=360, d=4.0):
+    t = tvec(N(d))
+    roll = bp(colored(d, -3, seed), 200, 1800) * (0.7 + 0.3 * np.sin(2 * np.pi * 6 * t))
+    squeak = np.sin(2 * np.pi * (900 + 40 * np.sin(2 * np.pi * 0.5 * t)) * t) * 0.03
+    return fade(norm_rms(roll + squeak.astype(np.float32)), 0.3, 0.5)
+
+
+def sfx_flow(seed=370, d=3.0):
+    """liquid chocolate: thick, slow, glossy pour."""
+    y = lp(colored(d, -4, seed), 700) * smooth_lfo(d, 4, seed, 0.5)
+    r = rng(seed + 1)
+    for _ in range(int(d * 6)):
+        o = r.integers(0, N(d) - N(0.12))
+        tt = tvec(N(0.12))
+        y[o:o + len(tt)] += np.sin(2 * np.pi * r.uniform(150, 380) * (1 + 1.5 * tt) * tt) * np.exp(-tt * 30) * 0.5
+    return fade(norm_rms(y), 0.3, 0.5)
+
+
+def sfx_mixer(seed=380, d=4.0):
+    t = tvec(N(d))
+    slosh = lp(colored(d, -3, seed), 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * t) ** 2)
+    motor = np.sin(2 * np.pi * 75 * t) * 0.2 + np.sin(2 * np.pi * 150 * t) * 0.08
+    return fade(norm_rms(slosh + motor.astype(np.float32)), 0.4, 0.6)
+
+
+def sfx_conveyor(seed=390, d=4.0):
+    t = tvec(N(d))
+    y = lp(colored(d, -3, seed), 400) * 0.6
+    for k in range(int(d * 3)):
+        o = N(k / 3)
+        y[o:o + N(0.15)] += sfx_knock(seed + k, f=260)[:N(0.15)][:len(y) - o] * 0.25
+    return fade(norm_rms(y), 0.3, 0.5)
+
+
+def sfx_cold(seed=400, d=3.0):
+    """cooling tunnel: cold air hiss + fan."""
+    t = tvec(N(d))
+    y = bp(white(d, seed), 1500, 8000) * 0.7 + lp(colored(d, -3, seed + 1), 300) * 0.5 + \
+        (np.sin(2 * np.pi * 110 * t) * 0.05).astype(np.float32)
+    return fade(norm_rms(y), 0.5, 0.6)
+
+
+def sfx_taps(seed=410, d=1.6):
+    """plastic molds tapped/shaken on the vibrating table."""
+    y = np.zeros(N(d), np.float32)
+    r = rng(seed)
+    for k in range(int(d * 14)):
+        o = N(k / 14 + r.uniform(0, 0.01))
+        tt = tvec(N(0.05))
+        b = (np.sin(2 * np.pi * r.uniform(1400, 2000) * tt) * 0.6 + hp(white(0.05, seed + k), 2500)[:len(tt)]) * np.exp(-tt * 90)
+        L = min(len(b), len(y) - o)
+        y[o:o + L] += b[:L]
+    return fade(norm_rms(y), 0.01, 0.2)
+
+
+def sfx_wrap(seed=420, d=1.2):
+    """wrapping paper folded around a bar."""
+    return fade(norm_rms(hp(sfx_rustle(d, seed, 90), 900) + 0.5 * sfx_page(seed + 1, 0.4)[:N(d)].mean() * 0), 0.02, 0.2)
+
+
+def sfx_box(seed=430):
+    """cardboard flaps closing + tape strip."""
+    n = N(0.9)
+    y = np.zeros(n, np.float32)
+    for k, o in enumerate((0.0, 0.18)):
+        tt = tvec(N(0.2))
+        b = lp(colored(0.2, -2, seed + k), 900) * np.exp(-tt * 25) + np.sin(2 * np.pi * 160 * tt) * np.exp(-tt * 30) * 0.6
+        y[N(o):N(o) + len(b)] += b
+    tape = sfx_zip(0.4, seed + 5)
+    y[N(0.45):N(0.45) + len(tape)] += tape[:n - N(0.45)] * 0.6
+    return norm_rms(y)
+
+
 def amb(name, d):
     """cached 24 s loops for each ambience, tiled to d."""
     if name not in AMB:
@@ -800,6 +923,9 @@ def amb(name, d):
             "port": lambda: amb_waves(L, 131) * 0.8 + amb_traffic(L, 152) * 0.4 + crowd(L, 34, voices=5) * 0.25 +
                             amb_wind(L, 115, 0.4),
             "map": lambda: amb_room(L, 111) + amb_wind(L, 116, 0.2),
+            "factory": lambda: amb_factory(L),
+            "hygiene": lambda: amb_room(L, 112) * 0.8 + amb_factory(L, 181) * 0.25,
+            "square": lambda: crowd(L, 35, voices=10) * 0.6 + amb_birds(L, 148, 0.35) + amb_traffic(L, 153) * 0.2,
         }[name]
         AMB[name] = norm_rms(gen().astype(np.float32), 0.1)
     return loop_to(AMB[name], d, 1.5)
@@ -846,6 +972,18 @@ SFX = {
     "hiss": sfx_hiss,
     "bean_pour": sfx_bean_pour,
     "clink": sfx_clink,
+    "water": sfx_water,
+    "drum": sfx_drum,
+    "grinder": sfx_grinder,
+    "press": sfx_press,
+    "rollers": sfx_rollers,
+    "flow": sfx_flow,
+    "mixer": sfx_mixer,
+    "conveyor": sfx_conveyor,
+    "cold": sfx_cold,
+    "taps": sfx_taps,
+    "wrap": sfx_wrap,
+    "box": sfx_box,
 }
 
 

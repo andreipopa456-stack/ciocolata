@@ -278,4 +278,166 @@ def part2(c):
     return dict(amb=amb, sfx=sfx, music=mus, start=p2a, end=mb1)
 
 
-PARTS = {"part1": part1, "part2": part2}
+def part3(c):
+    """scenes 11–18: Belgium, Brussels, the chocolate factory; map home."""
+    at = c.at
+    H = c.hold_range
+    amb, sfx, mus = [], [], []
+
+    def S(t, name, db=0.0, seed=1, p=0.0):
+        sfx.append((t, name, db, seed, p))
+
+    mb1 = H("map_belgium")[1]
+    h0, h1 = H("map_home")
+    s_sq = at(68) + 0.9
+    s_wash = at(69) - 0.3
+    s_hall = at(70, "Într") - 0.2
+    # ------------------------------------------------ music
+    mus += [(mb1 - 2.0, s_wash + 0.5, "romania", -2.0),
+            (s_wash - 1.0, at(75) + 0.5, "factory", 0.0),
+            (at(75) - 1.5, at(79) + 0.5, "factory_soft", -1.0),
+            (at(79) - 1.0, at(87) + 0.5, "factory", -1.0),
+            (at(87) - 1.0, at(98) + 0.5, "factory_soft", 0.0),
+            (at(98) - 1.0, h0 + 1.0, "factory", 0.0),
+            (h0 - 1.0, h1 + 2.5, "explore", 0.0)]
+    # ------------------------------------------------ ambience
+    amb += [(mb1 - 0.5, at(67, "Steagul"), "map", -6.0),
+            (at(67, "Steagul") - 0.3, s_sq + 0.3, "wind_soft", -6.0),
+            (s_sq - 0.2, at(68, "Chiar") + 0.3, "square", -2.0),
+            (at(68, "Chiar") - 0.3, s_wash + 0.3, "room", -8.0),
+            (s_wash - 0.2, s_hall + 0.3, "hygiene", -3.0),
+            (s_hall - 0.3, h0 + 0.3, "factory", -2.0),
+            (h0 - 0.3, h1, "map", -6.0)]
+    # ------------------------------------------------ effects
+    # scene 11
+    S(at(67, "Belgia"), "pop", -9, 150)
+    S(at(67, "mică"), "pop", -11, 151)
+    S(at(67, "vestul") - 0.1, "whoosh", -10, 152)
+    S(at(67, "Bruxelles"), "ding", -10, 153)
+    S(at(67, "Steagul") - 0.2, "flag", -6, 154)
+    for i, key in enumerate(("negru", "galben", "roșu")):
+        S(at(67, key), "pop", -9, 155 + i, (i - 1) * 0.4)
+    S(at(68, "Marie"), "pop", -11, 158)
+    S(at(68, "cunoscută"), "chime", -10, 159)
+    S(at(68, "Chiar") - 0.1, "unfold", -8, 160)
+    S(at(68, "pralinele"), "pop", -8, 161)
+    S(at(68, "umplutură"), "squelch", -12, 162)
+    S(at(69) - 0.2, "knock", -10, 163, -0.3)
+    S(at(70, "spălăm") - 0.2, "water", -4, 164, -0.4)
+    S(at(70, "spălăm") + 0.1, "pop", -11, 165, 0.5)
+    S(at(70, "halatul") - 0.1, "rustle", -6, 166)
+    S(at(70, "halatul") + 0.2, "chime", -10, 167)
+    S(at(70, "boneta"), "pop", -11, 168, 0.5)
+    S(s_hall, "whoosh", -10, 169)
+    S(at(70, "curat"), "chime", -9, 170)
+    S(at(70, "atingem"), "pop", -9, 171, 0.5)
+    S(at(70, "repede"), "pop", -10, 172, -0.5)
+    S(s_hall + 0.4, "drum", -12, 173, -0.5)
+    # scene 12
+    S(at(71, "sosit") - 0.6, "conveyor", -10, 174, -0.4)
+    S(at(71, "sosit"), "sack", -10, 175, -0.6)
+    S(at(71, "curățăm") - 0.3, "rattle" if False else "beans", -6, 176)
+    S(at(71, "curățăm") + 0.7, "beans", -8, 177, 0.2)
+    S(at(71, "praf"), "pop", -12, 178)
+    S(at(71, "pietricele"), "tick", -8, 179)
+    S(at(71, "sortăm") - 0.2, "conveyor", -8, 180)
+    S(at(71, "sortăm") + 0.5, "pop", -11, 181, -0.4)
+    S(at(71, "sortăm") + 0.8, "pop", -11, 182, 0.4)
+    S(at(71, "Pe urmă") - 0.1, "drum", -4, 183, -0.2)
+    S(at(71, "cuptoare"), "pop", -11, 184)
+    S(at(72, "miroase"), "chime", -9, 185)
+    S(at(73) - 0.3, "drum", -10, 186, -0.5)
+    S(at(73, "temperatura"), "pop", -10, 187)
+    S(at(73, "timpul"), "tick", -6, 188)
+    S(at(73, "timpul") + 0.5, "tick", -8, 189)
+    S(at(73, "gustul"), "pop", -10, 190)
+    # scene 13
+    S(at(74, "spargem") - 0.05, "snap", -4, 191)
+    S(at(74, "coaja"), "rustle", -10, 192)
+    S(at(74, "miez"), "beans", -10, 193)
+    S(at(74, "Le măcinăm") - 0.3, "grinder", -4, 194)
+    S(at(74, "Le măcinăm") + 3.6, "grinder", -6, 195)
+    S(at(74, "încălzește"), "pop", -11, 196)
+    S(at(74, "devine") - 0.3, "flow", -5, 197, 0.3)
+    S(at(74, "masa"), "chime", -10, 198)
+    S(at(76, "amară"), "pop", -9, 199)
+    S(at(76, "zahăr"), "pop", -10, 200)
+    S(at(77, "Bine"), "chime", -12, 201)
+    S(at(78, "presarea") - 0.1, "press", -4, 202, -0.3)
+    S(at(78, "untul"), "flow", -10, 203, 0.2)
+    S(at(78, "untul"), "pop", -10, 204)
+    S(at(78, "pudra"), "pop", -10, 205)
+    S(at(78, "prăjituri"), "pop", -11, 206, 0.4)
+    S(at(78, "cacaua"), "pop", -11, 207, 0.6)
+    # scene 14
+    for i, key in enumerate(("masă", "unt", "zahăr", "lapte")):
+        S(at(79, key), "pop", -8, 208 + i, (i - 1.5) * 0.3)
+    S(at(80) - 0.2, "rustle", -6, 212)
+    for i in range(4):
+        S(at(80, "Exact") + 0.25 * i, "tick", -10, 213 + i)
+    S(at(81, "trestie"), "leaves", -10, 217, -0.5)
+    S(at(81, "sfeclă"), "pop", -10, 218)
+    S(at(81, "România"), "flag", -10, 219)
+    S(at(81, "vaci"), "pop", -10, 220, 0.3)
+    S(at(81, "Cât"), "zip", -12, 221, 0.5)
+    # scene 15
+    S(at(82, "Ghici"), "pop", -9, 222)
+    S(at(83, "trei"), "pop", -9, 223)
+    S(at(84, "Bravo"), "ding", -8, 224)
+    for i, key in enumerate(("neagră", "lapte", "albă")):
+        S(at(84, key), "pop", -8, 225 + i, (i - 1) * 0.5)
+    S(at(86, "unt"), "ding", -12, 228)
+    S(at(86, "masă"), "pop", -10, 229)
+    S(at(86, "ambalaj"), "rustle", -8, 230)
+    S(at(86, "mare") - 0.1, "whoosh", -10, 231)
+    # scene 16
+    S(at(87, "amestecăm") - 0.2, "mixer", -7, 232, -0.5)
+    S(at(87, "rafinăm") - 0.2, "rollers", -4, 233, 0.2)
+    S(at(87, "rafinăm") + 3.6, "rollers", -6, 234, 0.2)
+    S(at(87, "fine"), "chime", -12, 235, 0.5)
+    S(at(89, "conșarea") - 0.3, "mixer", -4, 236, -0.4)
+    S(at(89, "conșarea") + 3.5, "mixer", -6, 237, -0.4)
+    S(at(89, "ore"), "tick", -8, 238)
+    for k in range(6):
+        S(at(89, "ore") + 0.2 + k * 0.12, "tick", -14, 239 + k)
+    S(at(89, "zile"), "page", -10, 245)
+    S(at(89, "mătasea"), "whoosh", -12, 246)
+    S(at(90, "Bine"), "pop", -12, 247)
+    # scene 17
+    S(at(91, "Încălzim"), "pop", -10, 248)
+    S(at(91, "răcim"), "cold", -12, 249)
+    S(at(91, "lucioasă"), "chime", -8, 250)
+    S(at(91, "crac") - 0.05, "snap", -2, 251)
+    S(at(92, "crac") - 0.15, "snap", 0, 252)
+    S(at(93, "turnată") - 0.5, "flow", -3, 253, -0.3)
+    for i, key in enumerate(("nuci", "alune", "stafide")):
+        S(at(93, key), "plop", -10, 254 + i, (i - 1) * 0.4)
+    S(at(93, "scuturate"), "taps", -5, 257)
+    S(at(93, "scuturate") + 1.6, "taps", -7, 258)
+    S(at(94) - 0.3, "conveyor", -10, 259)
+    S(at(95, "tunel") - 0.3, "cold", -4, 260)
+    S(at(95, "tunel") + 2.6, "cold", -6, 261)
+    S(at(96, "lichidă"), "pop", -10, 262)
+    S(at(96, "solidă"), "ding", -10, 263)
+    S(at(97, "Exact"), "ding", -12, 264)
+    S(at(97, "întoarcem") - 0.1, "whoosh", -10, 265)
+    S(at(97, "întoarcem") + 0.7, "knock", -6, 266)
+    S(at(97, "întoarcem") + 0.9, "knock", -8, 267, 0.3)
+    # scene 18
+    S(at(98) - 0.3, "conveyor", -8, 268)
+    S(at(98, "învelite") - 0.1, "wrap", -4, 269)
+    S(at(98, "etichetă"), "pop", -9, 270)
+    S(at(98, "cutii") + 0.5, "box", -4, 271, 0.3)
+    S(at(98, "cutii") + 0.9, "box", -6, 272, 0.6)
+    S(at(98, "magazine") - 0.1, "whoosh", -10, 273)
+    S(at(98, "magazine") + 0.3, "truck", -10, 274, -0.3)
+    S(at(99, "România"), "pop", -10, 275)
+    S(at(100, "măsură"), "chime", -8, 276)
+    # map home
+    S(h0 + 0.2, "unfold", -8, 277)
+    S(h0 + 0.5, "whoosh_long", -6, 278)
+    S(h1 - 1.1, "stamp", -4, 279)
+    return dict(amb=amb, sfx=sfx, music=mus, start=mb1, end=h1)
+
+
+PARTS = {"part1": part1, "part2": part2, "part3": part3}
