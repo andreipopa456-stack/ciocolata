@@ -112,70 +112,169 @@ def leaf(canvas, x, y, length, angle, color="#2f6a2a", vein=True, glossy=True, w
     canvas.restore()
 
 
-def cocoa_tree(canvas, x, ground, h, seed=1, pods=None, flowers=True, leaf_color="#2c5e2a", detail=1.0,
-               trunk_col="#6e5a44", lw=3):
-    """Cocoa tree: low fork (jorquette) into a few branches, big drooping glossy leaves, pods + small flowers
-    directly on the trunk and thick branches (cauliflory, facts.md)."""
-    rnd = random.Random(seed)
-    tw = h * 0.055
-    fork_y = ground - h * 0.38
-    trunk = catmull([(x - tw * 1.3, ground), (x - tw * 0.9, ground - h * 0.12), (x - tw * 0.75, fork_y),
-                     (x + tw * 0.75, fork_y), (x + tw * 0.95, ground - h * 0.12), (x + tw * 1.4, ground)], closed=True,
-                    tension=0.4)
-    branches = []
-    for k, (ang, ln) in enumerate(((-38, 0.55), (-8, 0.6), (24, 0.52), (52, 0.45))):
-        a = math.radians(ang + rnd.uniform(-6, 6) - 90)
-        ex, ey = x + math.cos(a) * h * ln, fork_y + math.sin(a) * h * ln
-        mx, my = x + math.cos(a) * h * ln * 0.5 + rnd.uniform(-10, 10), fork_y + math.sin(a) * h * ln * 0.5
-        branches.append(((x, fork_y), (mx, my), (ex, ey)))
-    # leaves behind
-    canopy_leaves = []
-    for (bx, by), (mx, my), (ex, ey) in branches:
-        for i in range(int(14 * detail)):
-            f = rnd.uniform(0.3, 1.15)
-            px, py = bx + (ex - bx) * f + rnd.uniform(-h * 0.12, h * 0.12), by + (ey - by) * f + rnd.uniform(-h * 0.08, h * 0.1)
-            canopy_leaves.append((px, py, h * rnd.uniform(0.14, 0.2), rnd.uniform(-75, 75)))
-    canopy_leaves.sort(key=lambda l: l[1])
-    for i, (px, py, ln, ang) in enumerate(canopy_leaves[: len(canopy_leaves) // 2]):
-        col = mix(leaf_color, "#14321a", rnd.uniform(0.2, 0.5))
-        leaf(canvas, px, py, ln, ang, col, lw=1.4, glossy=False)
-    # branches
-    for (bx, by), (mx, my), (ex, ey) in branches:
-        br = skia.Path()
-        br.moveTo(bx, by)
-        br.quadTo(mx, my, ex, ey)
-        canvas.drawPath(br, stroke(LINE, tw * 0.72 + lw * 2))
-        canvas.drawPath(br, stroke(trunk_col, tw * 0.72))
-        canvas.drawPath(br, stroke(lighter(trunk_col, 0.25), tw * 0.18, 140))
-    cel(canvas, trunk, trunk_col, lw=lw, sdist=tw * 0.6)
+def cocoa_leaf(canvas, x, y, length, angle, color, lw=1.4, gloss=True):
+    """Real cocoa leaf: oblong, widest past the middle, drawn-out drip tip, short stalk, hanging (angle 0 = down)."""
     canvas.save()
-    canvas.clipPath(trunk, doAntiAlias=True)
-    canvas.drawPaint(noise_paint(0.06, 3, seed, 0.35, blend=skia.BlendMode.kMultiply))
-    for k in range(6):  # bark marks
-        yy = ground - rnd.uniform(0.05, 0.35) * h
-        canvas.drawLine(x - tw * 0.5, yy, x + tw * 0.2, yy - 6, stroke(darker(trunk_col, 0.3), 2, 160))
+    canvas.translate(x, y)
+    canvas.rotate(angle)
+    L, W = length, length * 0.17
+    canvas.drawLine(0, 0, 0, L * 0.08, stroke(darker(color, 0.4), max(1.0, L * 0.03)))
+    pts = [(0, L * 0.07), (W * 0.75, L * 0.2), (W, L * 0.5), (W * 0.7, L * 0.78), (W * 0.12, L * 0.95), (0, L),
+           (-W * 0.12, L * 0.95), (-W * 0.7, L * 0.78), (-W, L * 0.5), (-W * 0.75, L * 0.2)]
+    p = catmull(pts, tension=0.5)
+    canvas.drawPath(p, fill(color))
+    # one half a touch darker: the leaf folds along the midrib
+    canvas.save()
+    canvas.clipRect(skia.Rect(0, 0, W * 1.2, L * 1.05))
+    canvas.drawPath(p, fill(darker(color, 0.22, "#0c2412"), 150))
     canvas.restore()
-    # flowers on trunk and thick branches
+    canvas.drawLine(0, L * 0.07, 0, L * 0.97, stroke(lighter(color, 0.3), max(1.0, L * 0.016), 200))
+    if L > 40:
+        for k in (0.28, 0.42, 0.56, 0.7):  # side veins
+            for s in (-1, 1):
+                canvas.drawLine(0, L * k, s * W * 0.75, L * (k + 0.1), stroke(lighter(color, 0.2), max(0.8, L * 0.008), 120))
+    if gloss:
+        canvas.drawOval(skia.Rect(-W * 0.8, L * 0.25, -W * 0.2, L * 0.6), blurred("#ffffff", W * 0.25, 60))
+    if lw:
+        canvas.drawPath(p, stroke(darker(color, 0.6, "#0c1a0e"), lw))
+    canvas.restore()
+
+
+def _taper(p0, p1, p2, w0, w1, n=14):
+    """Outline points of a tapering curved limb along a quadratic bezier."""
+    left, right = [], []
+    for i in range(n + 1):
+        t = i / n
+        bx = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0]
+        by = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
+        dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0])
+        dy = 2 * (1 - t) * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1])
+        d = math.hypot(dx, dy) or 1
+        nx, ny = -dy / d, dx / d
+        w = (w0 + (w1 - w0) * t) / 2
+        left.append((bx + nx * w, by + ny * w))
+        right.append((bx - nx * w, by - ny * w))
+    return catmull(left + right[::-1], tension=0.4)
+
+
+def _qpt(b, t):
+    (x0, y0), (x1, y1), (x2, y2) = b
+    return ((1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t * t * y2)
+
+
+def cocoa_tree(canvas, x, ground, h, seed=1, pods=None, flowers=True, leaf_color="#2c5e2a", detail=1.0,
+               trunk_col="#6e5a46", lw=3):
+    """Cocoa tree after the real photos: a slightly crooked grey-brown trunk with lichen patches that forks low
+    (jorquette) into curving, tapering branches; dense clusters of long glossy leaves HANGING down from the
+    branches, a few young reddish leaves; pods on short stalks and tiny flower clusters straight on the trunk and
+    the thick branches (cauliflory, facts.md)."""
+    rnd = random.Random(seed)
+    tw = h * 0.06
+    lean = rnd.uniform(-0.6, 0.6) * tw
+    fork_y = ground - h * 0.38
+    fx = x + lean
+    # ---- wood: trunk + branches + twigs as ONE silhouette
+    trunk = catmull([(x - tw * 1.45, ground + 2), (x - tw * 0.95, ground - h * 0.05), (x - tw * 0.72 + lean * 0.4, ground - h * 0.2),
+                     (fx - tw * 0.68, fork_y), (fx - tw * 0.2, fork_y - tw * 0.6), (fx + tw * 0.3, fork_y - tw * 0.6),
+                     (fx + tw * 0.72, fork_y), (x + tw * 0.8 + lean * 0.4, ground - h * 0.2), (x + tw * 0.9, ground - h * 0.05),
+                     (x + tw * 1.55, ground + 2)], closed=True, tension=0.45)
+    wood = [trunk]
+    branches, twigs = [], []
+    for ang, ln in ((-46, 0.5), (-14, 0.58), (16, 0.56), (44, 0.5), (70, 0.36)):
+        a = math.radians(ang + rnd.uniform(-7, 7) - 90)
+        L = h * ln * rnd.uniform(0.9, 1.05)
+        p0 = (fx + math.sin(math.radians(ang)) * tw * 0.3, fork_y)
+        ex, ey = p0[0] + math.cos(a) * L, p0[1] + math.sin(a) * L * 0.85
+        # branches arch outward then droop a little under the weight of leaves
+        mx = p0[0] + math.cos(a) * L * 0.45 + math.copysign(L * 0.08, math.cos(a))
+        my = p0[1] + math.sin(a) * L * 0.6
+        b = (p0, (mx, my), (ex, ey + L * 0.08))
+        branches.append(b)
+        wood.append(_taper(*b, tw * 0.95, tw * 0.18))
+        for f in (0.45, 0.72):  # side twigs
+            sx, sy = _qpt(b, f)
+            s = rnd.choice((-1, 1))
+            ta = a + s * rnd.uniform(0.5, 0.9)
+            tl = L * rnd.uniform(0.25, 0.4)
+            tb = ((sx, sy), (sx + math.cos(ta) * tl * 0.5, sy + math.sin(ta) * tl * 0.5 - tl * 0.1),
+                  (sx + math.cos(ta) * tl, sy + math.sin(ta) * tl + tl * 0.15))
+            twigs.append(tb)
+            wood.append(_taper(*tb, tw * 0.3, tw * 0.08, n=8))
+    wood_path = union(*wood)
+
+    # ---- leaf clusters hang from branch and twig ends
+    clusters = []
+    for b in branches:
+        for f in (0.55, 0.8, 1.0):
+            clusters.append((*_qpt(b, f), 1.0))
+    for tb in twigs:
+        clusters.append((*tb[2], 0.8))
+    leaves_back, leaves_front = [], []
+    for cx, cy, sz in clusters:
+        side = 1 if cx >= fx else -1
+        n = int((7 if detail >= 0.9 else 5) * sz * max(0.6, detail))
+        for i in range(n):
+            ang = side * rnd.uniform(-10, 60) + rnd.uniform(-25, 25)   # mostly down and outward
+            ln = h * rnd.uniform(0.13, 0.2) * sz
+            px, py = cx + rnd.uniform(-1, 1) * h * 0.03, cy + rnd.uniform(-1, 1) * h * 0.02
+            young = rnd.random() < 0.06
+            (leaves_front if rnd.random() < 0.45 else leaves_back).append((px, py, ln, ang, young))
+    # soft dark foliage mass behind everything so gaps read as depth, not as holes
+    for cx, cy, sz in clusters:
+        r = h * 0.1 * sz
+        canvas.drawOval(skia.Rect(cx - r, cy - r * 0.1, cx + r, cy + r * 1.4), blurred(mix(leaf_color, "#0b1f10", 0.55), r * 0.12, 210))
+    for px, py, ln, ang, young in leaves_back:
+        col = mix(leaf_color, "#0f2a16", rnd.uniform(0.25, 0.5))
+        cocoa_leaf(canvas, px, py, ln, ang, col, lw=1.0, gloss=False)
+
+    # ---- wood with shading and bark
+    cel(canvas, wood_path, trunk_col, shadow=darker(trunk_col, 0.35, "#2a2018"), lw=lw, sdist=tw * 0.55)
+    canvas.save()
+    canvas.clipPath(wood_path, doAntiAlias=True)
+    canvas.drawPaint(noise_paint(0.05, 3, seed, 0.4, blend=skia.BlendMode.kMultiply))
+    for k in range(int(10 * detail) + 3):  # pale lichen patches, typical for cocoa trunks
+        ly = ground - rnd.uniform(0.02, 0.42) * h
+        lx = x + rnd.uniform(-0.8, 0.8) * tw
+        r = tw * rnd.uniform(0.15, 0.32)
+        canvas.drawOval(skia.Rect(lx - r, ly - r * 0.7, lx + r, ly + r * 0.7),
+                        blurred(rnd.choice(("#b8b8a0", "#a8b090", "#c8c4b0")), r * 0.25, 150))
+    for k in range(int(9 * detail) + 3):  # vertical bark cracks
+        bx = x + rnd.uniform(-0.75, 0.75) * tw
+        by0 = ground - rnd.uniform(0.0, 0.33) * h
+        crack = skia.Path()
+        crack.moveTo(bx, by0)
+        crack.quadTo(bx + rnd.uniform(-4, 4), by0 - h * 0.03, bx + rnd.uniform(-3, 3), by0 - h * rnd.uniform(0.04, 0.08))
+        canvas.drawPath(crack, stroke(darker(trunk_col, 0.45, "#1e140e"), max(1.2, tw * 0.05), 170))
+    canvas.restore()
+    canvas.drawPath(wood_path, stroke(LINE, lw))
+
+    # ---- flowers: tiny clusters on small cushions on trunk and thick branches
     if flowers:
-        for k in range(int(7 * detail)):
-            fy = ground - rnd.uniform(0.08, 0.36) * h
-            fx = x + rnd.choice((-1, 1)) * tw * rnd.uniform(0.6, 0.95)
-            for j in range(3):
-                cocoa_flower(canvas, fx + rnd.uniform(-6, 6), fy + rnd.uniform(-6, 6), h * 0.011)
-    # pods on trunk and thick branches
+        for k in range(int(8 * detail)):
+            fy = ground - rnd.uniform(0.06, 0.36) * h
+            fxx = x + lean * 0.5 + rnd.choice((-1, 1)) * tw * rnd.uniform(0.55, 0.85)
+            canvas.drawCircle(fxx, fy, h * 0.008, fill("#5a4030"))
+            for j in range(rnd.randint(3, 5)):
+                cocoa_flower(canvas, fxx + rnd.uniform(-1, 1) * h * 0.012, fy + rnd.uniform(-1, 1) * h * 0.01,
+                             h * rnd.uniform(0.007, 0.01))
+    # ---- pods on short stalks, straight from trunk / thick branch
     pods = pods if pods is not None else [("yellow", 0.22, -1), ("green", 0.3, 1), ("orange", 0.14, 1),
                                           ("red", 0.42, -1)]
-    for col, hf, side in pods:
+    for i, (col, hf, side) in enumerate(pods):
         if hf <= 0.37:
-            px, py = x + side * tw * 0.85, ground - hf * h
+            px, py = x + lean * (hf / 0.38) + side * tw * 0.78, ground - hf * h
         else:  # on a thick branch near the fork
-            (bx, by), (mx, my), (ex, ey) = branches[0 if side < 0 else 2]
-            px, py = bx + (mx - bx) * 0.5, by + (my - by) * 0.5 + 6
-        cocoa_pod(canvas, px, py, h * 0.13, angle=side * -12, color=col, lw=2.2)
-    # front leaves
-    for i, (px, py, ln, ang) in enumerate(canopy_leaves[len(canopy_leaves) // 2:]):
-        col = mix(leaf_color, "#4f8a3a", rnd.uniform(0.0, 0.4))
-        leaf(canvas, px, py, ln, ang, col, lw=1.6)
+            b = branches[1 if side < 0 else 3]
+            px, py = _qpt(b, 0.25)
+            py += tw * 0.3
+        canvas.drawCircle(px, py, h * 0.009, fill(darker(trunk_col, 0.3)))
+        cocoa_pod(canvas, px + side * h * 0.006, py, h * (0.12 + 0.02 * ((i * 7 + seed) % 3) / 2),
+                  angle=side * -(14 + 8 * (i % 2)), color=col, lw=2.2)
+
+    # ---- front leaves (lighter, glossy) + a few young reddish ones
+    for px, py, ln, ang, young in leaves_front:
+        col = "#a8503a" if young else mix(leaf_color, "#4f8a3a", rnd.uniform(0.0, 0.45))
+        cocoa_leaf(canvas, px, py, ln, ang, col, lw=1.3)
 
 
 def banana_plant(canvas, x, ground, h, seed=2, col="#5f9a3a", lw=2.4, bunch=False):
