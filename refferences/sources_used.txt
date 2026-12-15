@@ -17,14 +17,72 @@ Surse de referință folosite pentru film / Reference sources used
 4. Fonturi: Baloo 2 și Nunito — SIL Open Font License 1.1 (google/fonts pe GitHub),
    licențele în assets/fonts/.
 
-5. Referințe suplimentare (Wikimedia Commons / Unsplash / Pexels):
-   S-a încercat descărcarea de imagini suplimentare de pe Wikimedia Commons
-   (flori de cacao pe trunchi, fermentare, uscare, Chimborazo, Quito, Accra).
-   Serverul a răspuns cu limitare de rată (HTTP 429) și gazda de imagini a fost
-   blocată de proxy-ul mediului, așa că NU s-a descărcat nicio imagine nouă.
-   Conform README.md, elementele fără referință foto au fost desenate după
-   cunoștințe sigure și după facts.md (ex.: flori și păstăi pe trunchi —
-   cauliflorie; Chimborazo larg, cu ghețari; Cotopaxi conic; case albe cu
-   acoperiș de țiglă în Quito; drumul navei Pacific → Canalul Panama → Atlantic).
-   Toate desenele din film sunt create în cod; nu se folosește nicio imagine
-   externă direct în cadru (în afară de forma steagului Ecuadorului, redesenată).
+5. Fotografii reale folosite în film (Wikimedia Commons, licențe libere)
+   Descărcate cu tools/commons.py (date complete: refferences/photos/photos.json).
+   Apar ca „ferestre foto” lângă desene; autorul și licența sunt scrise sub fiecare poză.
+﻿    1. sc. 5, arborele de cacao
+       File:Matadecacao.jpg
+       Autor: Luisovalles
+       Licență: CC BY 3.0 — https://creativecommons.org/licenses/by/3.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Matadecacao.jpg
+       Fișier: refferences/photos/tree.jpg
+    2. sc. 5, florile pe trunchi
+       File:Coco കൊക്കോ പൂവ്.JPG
+       Autor: Kakkara (കാക്കര)
+       Licență: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Coco_%E0%B4%95%E0%B5%8A%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%8B_%E0%B4%AA%E0%B5%82%E0%B4%B5%E0%B5%8D.JPG
+       Fișier: refferences/photos/flowers.jpg
+    3. sc. 5, fructe pe trunchi
+       File:Cacao fruit in Côte d'Ivoire (11).JPG
+       Autor: Hanay
+       Licență: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Cacao_fruit_in_C%C3%B4te_d%27Ivoire_(11).JPG
+       Fișier: refferences/photos/trunk_pods.jpg
+    4. sc. 6, culorile fructelor
+       File:Cocoa Pods (Theobroma cacao).jpg
+       Autor: Sannidhishetty
+       Licență: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Cocoa_Pods_(Theobroma_cacao).jpg
+       Fișier: refferences/photos/pod_colors.jpg
+    5. sc. 6, fructul deschis (boabe în pulpă albă)
+       File:Cacao-pod-k4636-14.jpg
+       Autor: Keith Weller, USDA ARS
+       Licență: Public domain
+       Sursa: https://commons.wikimedia.org/wiki/File:Cacao-pod-k4636-14.jpg
+       Fișier: refferences/photos/pod_open.jpg
+    6. sc. 8, fermentarea
+       File:Fermentation of cacao seeds.jpg
+       Autor: Scot Nelson
+       Licență: CC0 — http://creativecommons.org/publicdomain/zero/1.0/deed.en
+       Sursa: https://commons.wikimedia.org/wiki/File:Fermentation_of_cacao_seeds.jpg
+       Fișier: refferences/photos/ferment.jpg
+    7. sc. 9, uscarea la soare
+       File:Medium close up image of David Kebu Jnr holding cocoa beans drying in the sun. (10703178735).jpg
+       Autor: Irene Scott/AusAID
+       Licență: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Medium_close_up_image_of_David_Kebu_Jnr_holding_cocoa_beans_drying_in_the_sun._(10703178735).jpg
+       Fișier: refferences/photos/drying.jpg
+    8. sc. 4, Quito
+       File:Quito from El Panecillo 01.jpg
+       Autor: Cayambe
+       Licență: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Quito_from_El_Panecillo_01.jpg
+       Fișier: refferences/photos/quito.jpg
+    9. sc. 4, Chimborazo
+       File:19 Chimborazo (24).JPG
+       Autor: Ljuba brank
+       Licență: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
+       Sursa: https://commons.wikimedia.org/wiki/File:19_Chimborazo_(24).JPG
+       Fișier: refferences/photos/chimborazo.jpg
+   10. sc. 3, Accra
+       File:Accra Skyline - Ghana.jpg
+       Autor: Synth85
+       Licență: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Accra_Skyline_-_Ghana.jpg
+       Fișier: refferences/photos/accra.jpg
+   11. sc. 10, portul
+       File:Aarhus container terminal.jpg
+       Autor: Guillaume Baviere, Flickr
+       Licență: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+       Sursa: https://commons.wikimedia.org/wiki/File:Aarhus_container_terminal.jpg
+       Fișier: refferences/photos/port.jpg

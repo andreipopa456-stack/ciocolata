@@ -285,6 +285,8 @@ def render_frame(shots, frame, scale=1.0):
             c = c2
             c.scale(scale, scale)
     c.resetMatrix(); c.scale(scale, scale)
+    from .photos import draw_photos       # real-photo windows ride on top of every shot
+    draw_photos(c, ctx)
     finish_frame(c, ctx)
     return s
 

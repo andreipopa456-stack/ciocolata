@@ -29,3 +29,5 @@ output/shots.txt
 models/
 *.safetensors
 *.ckpt
+output/ph_*/
+output/photos/

@@ -321,9 +321,21 @@ class Puppet:
             hp = ellipse(dx * r * 0.5, dy * r * 0.5, r * 0.95, r * 0.9)
             cel(canvas, hp, skin, lw=2.4)
         elif kind == "point":
-            hp = ellipse(dx * r * 0.4, dy * r * 0.4, r * 0.85, r * 0.85)
-            finger = capsule(dx * r * 0.6, dy * r * 0.6, dx * r * 2.1, dy * r * 2.1, r * 0.28)
-            cel(canvas, union(hp, finger), skin, lw=2.4)
+            # index finger on the thumb side of the fist (never from the middle of the hand), the other
+            # fingers curled under it and the thumb tucked along the index: reads clearly as pointing
+            px, py = s * dy, -s * dx                 # sideways unit vector toward the index/thumb side
+            fist = ellipse(dx * r * 0.45, dy * r * 0.45, r * 0.82, r * 0.78)
+            bx, by = dx * r * 0.7 + px * r * 0.42, dy * r * 0.7 + py * r * 0.42
+            finger = capsule(bx, by, bx + dx * r * 1.45, by + dy * r * 1.45, r * 0.27, r * 0.23)
+            curled = [ellipse(dx * r * 0.98 - px * r * k, dy * r * 0.98 - py * r * k, r * 0.27, r * 0.27)
+                      for k in (0.05, 0.45)]
+            thumb = capsule(dx * r * 0.15 + px * r * 0.7, dy * r * 0.15 + py * r * 0.7,
+                            dx * r * 0.75 + px * r * 0.72, dy * r * 0.75 + py * r * 0.72, r * 0.25, r * 0.22)
+            cel(canvas, union(fist, finger, thumb, *curled), skin, lw=2.4)
+            for k in (0.05, 0.45):                   # knuckle creases of the curled fingers
+                cx_, cy_ = dx * r * 0.98 - px * r * k, dy * r * 0.98 - py * r * k
+                canvas.drawLine(cx_ - dx * r * 0.25, cy_ - dy * r * 0.25, cx_ - dx * r * 0.05,
+                                cy_ - dy * r * 0.05, stroke(darker(skin, 0.35), 1.4, 170))
         elif kind == "wave":
             # open palm with spread fingers, pointing along forearm
             palm = ellipse(dx * r * 0.6, dy * r * 0.6, r * 0.9, r * 0.9)
