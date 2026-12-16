@@ -22,7 +22,7 @@ CUES = {
                 "Foto: Kakkara, CC BY-SA 3.0", (0, 0, 1, 1), 0),
     "trunk_pods": (42, "Tot", 6.5, 380, 330, 450, -2, "Fructe crescute pe trunchi",
                    "Foto: Hanay, CC BY-SA 4.0", (0, 0, 1, 1), 0),
-    "pod_colors": (45, "verde", 5.5, 1560, 815, 470, 2, "Fructe de mai multe culori",
+    "pod_colors": (45, "verde", 5.5, 1660, 250, 380, 2, "Fructe de mai multe culori",
                    "Foto: Sannidhishetty, CC BY-SA 4.0", (0, 0, 1, 1), 0),
     "pod_open": (46, "pulpă", 6.5, 330, 470, 480, -2, "Boabe în pulpă albă",
                  "Foto: Keith Weller, USDA, domeniu public", (0, 0, 1, 1), 0),

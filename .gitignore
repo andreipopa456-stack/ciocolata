@@ -31,3 +31,5 @@ models/
 *.ckpt
 output/ph_*/
 output/photos/
+output/check/
+output/*.log

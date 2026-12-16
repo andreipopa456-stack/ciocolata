@@ -38,7 +38,7 @@ def main():
             print(p, nm)
         return
     shots = build()
-    f0, f1 = 0, int(round(shots[-1].end * FPS))
+    f0, f1 = int(round(shots[0].start * FPS)), int(round(shots[-1].end * FPS))
     if a.range:
         f0, f1 = [int(x) for x in a.range.split(":")]
     seg_dir = os.path.join(ROOT, "output", "render", a.part)

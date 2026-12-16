@@ -20,7 +20,7 @@ Scena       film      voce  durată voce   Titlu
 16      14:53.78  14:30.78     00:48.14   Prepararea
 17      15:41.92  15:18.92     00:28.52   Obținerea tabletelor
 18      16:10.44  15:47.44     00:17.68   Ambalarea
-19      16:28.12  16:05.12     01:56.62   Jurnalul, întrebările și mesajul final
+19      16:33.12  16:05.12     01:56.62   Jurnalul, întrebările și mesajul final
 
 Pauze adăugate în imagine (doar muzică și ambianță, vocea nu este modificată):
   intro        la voce 00:00.00  -> film 00:00.00  +6.0 s
@@ -28,10 +28,10 @@ Pauze adăugate în imagine (doar muzică și ambianță, vocea nu este modifica
   map_ecuador  la voce 05:18.18  -> film 05:28.18  +4.0 s
   part2        la voce 07:32.49  -> film 07:46.49  +3.0 s
   map_belgium  la voce 11:40.10  -> film 11:57.10  +6.0 s
-  map_home     la voce 16:05.20  -> film 16:28.20  +5.0 s
+  map_home     la voce 16:05.12  -> film 16:28.12  +5.0 s
   q1           la voce 17:03.80  -> film 17:31.80  +7.0 s
   q2           la voce 17:08.74  -> film 17:43.74  +7.0 s
-  q3           la voce 17:14.54  -> film 17:56.54  +7.0 s
+  q3           la voce 17:14.53  -> film 17:56.53  +7.0 s
   q4           la voce 17:18.53  -> film 18:07.53  +7.0 s
   q5           la voce 17:22.10  -> film 18:18.10  +7.0 s
   outro        la voce 18:01.74  -> film 19:04.74  +8.0 s
